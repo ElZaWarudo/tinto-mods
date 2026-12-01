@@ -140,7 +140,13 @@ The researcher can write the work as fichas in Tinto (a brainstorm, then
    delivers, with the table at the top, and set it with `set_task_state`
    `flow` before you dispatch anything. A ficha that fits two flows, or
    none, is one blocking question. In the same call pass `read_dirs` with
-   the task's `.agent/papers/<KEY>/` folder (section 4).
+   the task's `.agent/papers/<KEY>/` folder (section 4), `write_paths`, and
+   the `repos` section 5 gives its flow (a protocol's or an experiment's
+   code, the code the prose describes). Tinto takes `repos` once, before any
+   stage ran: settle them first. A Tinto before 3.8.0 ignores `repos` there:
+   when the task's `repos` stay empty after the call, a flow that needs
+   them cannot run from this ficha. Tell the user in one line, and offer
+   to start the work from the coordinator's start form instead.
 3. Tinto starts no stage on a ficha's task of this mod: it waits for its
    flow. A task with a job of a built-in stage was started by a Tinto
    older than this mod expects: let the job end, set the flow, and continue
@@ -238,6 +244,10 @@ repository keeps. `sources` and `sources-review` (guide `stages/research.md`)
 get what the sources must support, in the user's words, and the references
 to check (those in the paper's plan, if the user asks: plans written with AI
 often cite wrong ones). Say in the assignment that the work is a **check**.
+Save the source notes that end the `sources` handoff as
+`.agent/papers/<KEY>/sources.md`, again after each round. A task that
+waits for this one gets that folder in its `read_dirs`, and its `brief` and
+`prose-review` the notes' path.
 Both have web access and search through the open APIs of
 `MOD/references/sources.md`.
 
@@ -386,8 +396,12 @@ when the prose is part of a document the repository builds.
    reference. Use the copy shipped with Papers for every agent. The skill
    guides prose; the brief and repository rules govern claims, evidence,
    gap markers, and scope. If the assignment is missing content, fix the
-   brief. In a round add one line: "Address only the round's items; change
-   nothing else."
+   brief. When `write` revises prose it wrote before, in a round, add one
+   line: "Address only the round's items; change nothing else." Its first
+   writing in a round another stage opened (a `survey` after
+   `sources-review`) gets the whole brief instead, and one line: "The
+   round's items are for the source stages: write the section from the
+   brief."
 3. `prose-review` (guide `stages/review.md`): the brief's path and the
    intake notes, plus the protocol, raw run and analysis paths for an
    experiment. Never dispatch it, or any review stage, while the task's

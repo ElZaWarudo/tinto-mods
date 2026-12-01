@@ -146,7 +146,10 @@ your status is `pass`.
 - `handoff` (`sources` only): the report, one line per reference, exactly:
   `<key>: verified` / `<key>: corrected: <what changed>` /
   `<key>: removed: <why>` / `<topic>: no source found: <what was searched>`.
-  For a survey, the source notes follow it.
+  The source notes follow it, so the stages without web access can use
+  what you read. For a survey, the template of section 2. For a check, one
+  `<citekey>` entry per verified or corrected source, as in that
+  template's Groups, without the other headings.
 - `findings`: one line each, a defect only; no praise, no restating the
   task.
 - `commit_plan` (`sources` only): one commit in the repository's convention.

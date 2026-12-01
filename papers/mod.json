@@ -1,7 +1,7 @@
 {
   "id": "papers",
   "name": "Papers",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Prepara un borrador para revisión, redacta una sección, construye un estado del arte con fuentes verificadas o lleva un experimento preregistrado hasta el manuscrito.",
   "min_tinto": "3.6.0",
   "coordinator_picks_flow": true,

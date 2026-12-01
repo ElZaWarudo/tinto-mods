@@ -80,8 +80,9 @@ Papers runs the repository's checks and builds the PDF when the manuscript
 changes. The PR merge completes tasks from the paper plan. Jira steps
 apply when the task comes from a Jira issue.
 
-The start form appears for a fresh batch on a repository using Papers in
-Tinto 2.1 or later.
+Papers needs Tinto 3.6.0 or later. A ficha from the backlog whose flow
+needs pinned code repositories (Protocolo, Experimento, prose about code)
+needs Tinto 3.8.0.
 
 ## Building your own mod
 

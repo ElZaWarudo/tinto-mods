@@ -20,10 +20,17 @@ Go through every item. Each failure is one finding: what is wrong, where
 (file:line), and what the brief or the evidence allows instead. A passing
 build settles none of them.
 
+Go through every item also when Tinto's instructions say this review
+re-checks a round: a stage that never reviewed this text reviews all of it.
+Only an assignment that says "re-review in a round" limits you to the
+round's items.
+
 **Fidelity to the brief**
-1. Only the files and places in "Target" changed. In a state of the art,
-   the bibliography and audit trail files the source stages changed are
-   theirs, checked by `sources-review`: not a finding here.
+1. Only the files and places in "Target" changed. Files the task's
+   earlier stages changed are theirs, not a finding here: the bibliography
+   and audit trail of the source stages, and the experiment's folder (and
+   the paper's manifest when `analysis` updated it) of the experiment
+   stages. Check them only where the prose uses them (items 7 to 9).
 2. Every claim, result and citation in the prose maps to a row of the brief's
    tables. Anything else is an unauthorised claim or citation: name it as
    such ("unauthorised claim", "unauthorised citation"), so they can be

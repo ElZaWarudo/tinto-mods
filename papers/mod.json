@@ -1,14 +1,25 @@
 {
   "id": "papers",
   "name": "Papers",
-  "version": "0.6.1",
-  "description": "Prepara un borrador para revisión, redacta una sección o lleva un experimento preregistrado hasta el manuscrito.",
-  "min_tinto": "2.2.0",
+  "version": "0.8.0",
+  "description": "Prepara un borrador para revisión, redacta una sección, construye un estado del arte con fuentes verificadas o lleva un experimento preregistrado hasta el manuscrito.",
+  "min_tinto": "3.6.0",
+  "coordinator_picks_flow": true,
+  "secrets": {
+    "OPENALEX_API_KEY": { "label": "Clave de OpenAlex (búsqueda de literatura)", "url": "https://openalex.org/settings/api" },
+    "S2_API_KEY": { "label": "Clave de Semantic Scholar (búsqueda, citas y pasajes)", "url": "https://www.semanticscholar.org/product/api#api-key-form" }
+  },
+  "tools": {
+    "asta": {
+      "label": "Asta Scientific Corpus (Allen AI)",
+      "mcp": { "url": "https://asta-tools.allen.ai/mcp/v1", "headers": { "x-api-key": "S2_API_KEY" } }
+    }
+  },
   "coordinator": "COORDINATOR.md",
   "icon": "icon.svg",
   "stages": {
-    "sources": { "label": "Fuentes", "as": "implementation", "web": true },
-    "sources-review": { "label": "Revisión de fuentes", "as": "review", "web": true },
+    "sources": { "label": "Fuentes", "as": "implementation", "web": true, "tools": ["asta"], "secrets": ["OPENALEX_API_KEY", "S2_API_KEY"] },
+    "sources-review": { "label": "Revisión de fuentes", "as": "review", "web": true, "tools": ["asta"], "secrets": ["OPENALEX_API_KEY", "S2_API_KEY"] },
     "protocol": { "label": "Protocolo", "as": "implementation" },
     "methods-review": { "label": "Revisión metodológica", "as": "review" },
     "prepare": { "label": "Preparación", "as": "implementation" },
@@ -20,6 +31,7 @@
   },
   "flows": {
     "research": { "label": "Investigación de fuentes", "stages": ["sources", "sources-review"] },
+    "survey": { "label": "Estado del arte", "stages": ["sources", "sources-review", "brief", "write", "prose-review"] },
     "protocol": { "label": "Protocolo", "stages": ["protocol", "methods-review"] },
     "experiment": { "label": "Experimento y redacción", "stages": ["prepare", "run", "analysis", "brief", "write", "prose-review"] },
     "section": { "label": "Redacción", "stages": ["brief", "write", "prose-review"] },
@@ -34,7 +46,8 @@
         "Borrador para revisión",
         "Experimento y redacción",
         "Protocolo",
-        "Investigación de fuentes"
+        "Investigación de fuentes",
+        "Estado del arte"
       ]
     },
     { "id": "paper", "label": "Artículo", "from": "papers/*/paper.yaml", "optional": true },

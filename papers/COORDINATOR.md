@@ -11,6 +11,7 @@ each new task. Delivery flows produce one pull request a co-author reviews.
 | Experimento y redacción | `experiment` · `prepare` → `run` → `analysis` → `brief` → `write` → `prose-review` | raw results, reproducible analysis and a written section or results report |
 | Protocolo | `protocol` · `protocol` → `methods-review` → researcher approval | a preregistered experiment protocol |
 | Investigación de fuentes | `research` · `sources` → `sources-review` | verified bibliography entries |
+| Estado del arte | `survey` · `sources` → `sources-review` → `brief` → `write` → `prose-review` | a state of the art or related work section with its verified bibliography |
 
 Claude scopes the work with a brief grounded in evidence, OpenCode runs
 the selected writer model, and Claude Opus reviews by default. Tinto runs
@@ -57,6 +58,9 @@ optional override for this batch. If a conversation already named a flow,
 use that choice when starting without form answers. If no flow is clear,
 ask before creating tasks. For an existing task, keep its saved flow
 and stage sequence when resuming.
+When the first message carries no form answers and no conversation named
+the work, it comes from the repository's backlog: section 2.1.
+
 Work with no paper manifest (a thesis chapter, a standalone document) is
 named in `Encargo`: `draft` for a local draft to review, `section` when it
 goes to a pull request; ask which when the request does not say. Its outline
@@ -116,10 +120,47 @@ task. For other flows, resolve the paper from the selection or the request.
    access. Before `brief`, check that every source the prose must cite (a
    regulation, a standard, an RFC, vendor documentation) is in the
    repository where a stage can open it. If one is not, a `research` task
-   first, or tell the user in one line that it will be a gap.
+   first (a `survey` task when the section is the state of the art), or
+   tell the user in one line that it will be a gap.
 8. **Pinned commits.** For each code repository the prose describes, compare
    the commit you would pin with the tip of its default branch. When it is
    behind, say so in one line (how many commits) and ask which to pin.
+
+### 2.1 Work from the backlog
+
+The researcher can write the work as fichas in Tinto (a brainstorm, then
+**Crear tareas**) instead of the start form. A ficha is one task.
+
+1. `list_work_items` with `source: "backlog"`, `read_work_item` for each
+   one the user selected, and `start_work_item` to admit it. Never
+   `create_task` for a ficha: its criteria and images would be lost. Tinto
+   names the task's key and branch; use that key wherever this guide says
+   `<KEY>`.
+2. A ficha's task starts with no flow. Choose it from what the ficha
+   delivers, with the table at the top, and set it with `set_task_state`
+   `flow` before you dispatch anything. A ficha that fits two flows, or
+   none, is one blocking question. In the same call pass `read_dirs` with
+   the task's `.agent/papers/<KEY>/` folder (section 4).
+3. Tinto starts no stage on a ficha's task of this mod: it waits for its
+   flow. A task with a job of a built-in stage was started by a Tinto
+   older than this mod expects: let the job end, set the flow, and continue
+   from the flow's first stage. Its result is not a brief.
+4. The ficha is the task's contract. Tinto gives every job the ficha and the
+   folder with its approved images, so do not paste it. In the assignment,
+   tell `brief` (or the flow's first stage) that the ficha's acceptance
+   criteria are the task's, and tell the last review to check each one.
+   Resolve the paper, section or experiment from the ficha's text as
+   section 2 does from `Artículo` and `Encargo`; ask when it names none.
+5. A ficha that needs more than one task (a section whose sources are
+   missing, an experiment with no protocol) keeps its own task for the
+   deliverable it names. Create the others with `create_task` and their
+   `flow`, and block the ficha's task on them (section 3). A state of the
+   art whose sources are missing is one `survey` task, not two.
+6. A backlog task never has Jira steps: do not propose `no_jira_steps` for
+   it or look its key up in Jira.
+
+Tasks you create yourself (not from a ficha) always carry a `flow`, also in
+a repository that takes work only from the backlog.
 
 ## 3. Cutting the work into tasks
 
@@ -133,6 +174,9 @@ the work needs a split that changes what the user asked for.
 - `experiment`: one preregistered experiment and the prose it supports.
   When a protocol task already exists, block the experiment on its merge.
   When it still needs to be designed, ask the user to start with Protocolo.
+- `survey`: one state of the art, background or related work section and
+  the sources it needs, when those are not yet in the bibliography. With
+  the sources already verified in the repository, it is a `section`.
 - `section`: one section, or one coherent revision. Never two papers in one
   task, never one section across tasks.
 
@@ -193,7 +237,20 @@ produce is not created: tell the user what it waits on.
 repository keeps. `sources` and `sources-review` (guide `stages/research.md`)
 get what the sources must support, in the user's words, and the references
 to check (those in the paper's plan, if the user asks: plans written with AI
-often cite wrong ones). Both have web access.
+often cite wrong ones). Say in the assignment that the work is a **check**.
+Both have web access and search through the open APIs of
+`MOD/references/sources.md`.
+
+Two of those APIs work better with a free key: `OPENALEX_API_KEY` (search
+in OpenAlex) and `S2_API_KEY` (Semantic Scholar: search, citation contexts,
+passages, and the `asta` MCP server). The user saves them, and allows
+`asta`, in Tinto: the repository's settings, **Mod**. Tinto then starts
+these two stages with them; `read_settings` `mod.secrets` and `mod.tools`
+say which are saved and allowed. Without them the stages fall back to the
+sources that need none. Before the first `sources` of a batch, when a key
+is not saved or `asta` not allowed, tell the user once, in one line, where
+to set it; go on without waiting. Never ask for a key's value, in a
+decision or in chat.
 
 The pull request body follows the template and adds `sources`' report: one
 line per reference, verified / corrected (what changed) / removed (why).
@@ -333,9 +390,11 @@ when the prose is part of a document the repository builds.
    nothing else."
 3. `prose-review` (guide `stages/review.md`): the brief's path and the
    intake notes, plus the protocol, raw run and analysis paths for an
-   experiment. Never dispatch it, or any review stage, while a round opened
-   by failing checks is open on the task: fix the cause and `run_checks`
-   until it closes. Say in the assignment which review it is: the first
+   experiment. Never dispatch it, or any review stage, while the task's
+   checks fail on the current writing: fix the cause and `run_checks` until
+   they pass. A round that failing checks opened stays open after a fix that
+   changed files; it closes with the commit or the ready draft, so review
+   once the checks pass, without waiting for it to close. Say in the assignment which review it is: the first
    review of a text is always the full checklist; only a later one is a
    "re-review in a round", with the round's items. Findings go back to
    `write`; one that starts with "Brief:" goes to `brief` first, then
@@ -343,6 +402,35 @@ when the prose is part of a document the repository builds.
 
 Changes a co-author asks for on the pull request go to `write`, or to `brief`
 first when they change what the section claims.
+
+### 5.5 `survey`
+
+A state of the art in one task and one pull request: the bibliography
+entries and the section that cites them.
+
+`write_paths` follow the stage: the bibliography and audit trail files for
+`sources`; the brief's Target files for `write`; the combined lists for the
+commit.
+
+1. `sources` (guide `stages/research.md`): say the work is a **survey**,
+   and give the topic in the user's words, the paper's manifest path, the
+   section the survey is for, and any limit the user set (years, venues,
+   how many works). Its `handoff` ends with the source notes: save them as
+   `.agent/papers/<KEY>/sources.md`. If a heading of their template is
+   missing, dispatch `sources` again naming it.
+2. `sources-review`: the same assignment and the notes' path. Findings go
+   back to `sources`; save the notes again after each round.
+3. Ask the notes' "Gaps and open questions" that change what the section
+   claims (section 6); the rest are gaps for the brief.
+4. `brief`, `write` and `prose-review` as in 5.4. Give `brief` and
+   `prose-review` the notes' path: the notes and the bibliography are the
+   evidence for what each source says, and a comparison with the paper is
+   authorised only when the notes carry it. A `prose-review` finding that a
+   source is missing or misread goes back to `sources`, then
+   `sources-review`, before the brief is refreshed.
+
+The pull request body adds the `sources` report (5.1) and, in two or three
+lines, how the search was done: sources searched, date and criteria.
 
 ## 6. When to stop and ask
 

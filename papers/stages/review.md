@@ -21,7 +21,9 @@ Go through every item. Each failure is one finding: what is wrong, where
 build settles none of them.
 
 **Fidelity to the brief**
-1. Only the files and places in "Target" changed.
+1. Only the files and places in "Target" changed. In a state of the art,
+   the bibliography and audit trail files the source stages changed are
+   theirs, checked by `sources-review`: not a finding here.
 2. Every claim, result and citation in the prose maps to a row of the brief's
    tables. Anything else is an unauthorised claim or citation: name it as
    such ("unauthorised claim", "unauthorised citation"), so they can be

@@ -58,6 +58,20 @@ experiment or subject when the paper plan leaves it open.
 | Experimento y redacción | Preparación → Ejecución → Análisis, then the Redacción stages. Produces evidence and a manuscript section or results report in the same PR. Start here once the protocol has been preregistered. |
 | Protocolo | Protocolo → Revisión metodológica. You approve the reviewed protocol for preregistration. |
 | Investigación de fuentes | Fuentes → Revisión de fuentes. Produces verified bibliography entries. |
+| Estado del arte | Fuentes → Revisión de fuentes, then the Redacción stages. Searches the literature of a topic, verifies each source and writes the section that cites them, in one PR. |
+
+Work written as fichas in the repository's backlog (**Crear tareas**) runs
+through the same flows: the coordinator picks the flow from what each ficha
+delivers and keeps its acceptance criteria as the task's.
+
+The source stages search open scholarly APIs (OpenAlex, Semantic Scholar,
+Crossref, arXiv, Unpaywall, OpenCitations, and the official sources for EU
+law, RFCs and W3C). They work without keys. Search is better with the free
+keys of OpenAlex and Semantic Scholar: save them under **Delivery →
+Ajustes del repositorio → Mod**, where you can also allow the Asta MCP
+server for the source stages (Tinto 3.6.0 or later). Tinto keeps the keys
+in the system keyring and gives them only to those stages. Crossref and Unpaywall receive the repository's
+`git config user.email` as the contact address they ask for.
 
 DeepSeek through OpenCode writes by default and Claude Opus reviews. Enter
 an OpenCode `provider/model` in **Modelo de redacción** for one batch, or
@@ -110,8 +124,11 @@ lists the rest. `stages`, `flows` and `start` need Tinto 2.1.0.
 | `icon` | Optional. An `.svg` or `.png` inside the folder, at most 64 KB, shown only as a picture. |
 | `settings` | Optional. Delivery settings proposed to the user when they choose the mod, with the same fields a coordinator's `propose_settings` takes (for example `checks_add`, `setup_add`, `bootstrap`, `verification`, and `stages` keyed by stage id). They never apply by themselves. |
 | `settings_reason` | Optional. One or two plain lines shown with that proposal: what the settings do, and for a tool they install, what it is, where it goes and how big it is. |
-| `stages` | Optional. The mod's own stages, by id (`[a-z0-9-]+`, not a built-in role such as `review` or `qa`): `{"label": "…", "as": "…", "web": true}`. `as` is the built-in behaviour it has: `explore` (reads, its findings are questions), `implementation` (writes), `review` (reads, findings send work back), `qa` (writes a record the user reads and reports problems on) or `command` (Tinto runs one of the repository's allowed commands; it passes on exit 0). `web` gives its jobs web access. |
+| `stages` | Optional. The mod's own stages, by id (`[a-z0-9-]+`, not a built-in role such as `review` or `qa`): `{"label": "…", "as": "…", "web": true}`, plus `"tools": ["…"]` and `"secrets": ["…"]` naming the mod's `tools` and `secrets` its jobs get. `as` is the built-in behaviour it has: `explore` (reads, its findings are questions), `implementation` (writes), `review` (reads, findings send work back), `qa` (writes a record the user reads and reports problems on) or `command` (Tinto runs one of the repository's allowed commands; it passes on exit 0). `web` gives its jobs web access. |
 | `flows` | Optional. Ordered lists of stages a task can be created with: `{"label": "…", "stages": ["…"]}`, mixing the mod's stages and the built-in `explore`, `tests`, `implementation`, `review`, `qa`. The next stage is the first without a passing attempt; work sent back goes to the nearest earlier stage that writes. Add `"delivers": "draft"` (Tinto newer than 2.2.0) for a flow whose tasks end with a reviewed local draft instead of a pull request: it needs a stage that writes and one that reviews, and Tinto delivers its task once the last review passed, the checks passed and every `documents` file was saved on the latest writing. Older Tinto ignores it. |
+| `coordinator_picks_flow` | Optional, `true` (Tinto 3.6.0 or later): a task started from the repository's backlog waits for the coordinator to give it one of the mod's flows; Tinto starts no stage on it. |
+| `secrets` | Optional (Tinto 3.6.0 or later). Credentials only the user has, by the environment variable a stage's jobs get them in: `{"MY_API_KEY": {"label": "…", "url": "where to get it"}}`. The name is upper case, ends in `_KEY` or `_TOKEN` and is not a variable an agent reads for itself. The user saves each value in the repository's settings; Tinto keeps it in the system keyring, per mod. |
+| `tools` | Optional (Tinto 3.6.0 or later). Remote MCP servers: `{"my-tool": {"label": "…", "mcp": {"url": "https://…", "headers": {"x-api-key": "MY_API_KEY"}}}}`, each header carrying one of the mod's `secrets`. The user allows each tool per repository, and again when its address changes. A job gets a tool only when it is allowed and its secrets are saved. Tinto starts no program for a tool. |
 | `start` | Optional. Up to five questions shown as a short form when the user starts a batch: `{"id", "label", "options"}` (a fixed choice), `{"id", "label", "from"}` (a choice among the repository's files matching a glob) or free text, with `"optional": true` when it may be left empty. The coordinator receives the answers as its first message. |
 
 Tinto ignores fields it does not know. A manifest that does not parse, or

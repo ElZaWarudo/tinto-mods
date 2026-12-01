@@ -29,7 +29,11 @@ You change nothing: no file in the worktree or outside it. Your result's
    bibliography and, where the repository keeps one, its audit trail. You
    have no web access: you cannot check a source that is not in the
    repository. A claim that rests on what a source says, when you cannot
-   open the source, is a gap or a question.
+   open the source, is a gap or a question. When the assignment gives
+   source notes (a state of the art), they stand for the sources: authorise
+   what a note's quote or summary states, keep to the abstract's wording
+   what it marks "abstract only", and compare a work with the paper only
+   where the note does.
 6. When the assignment comes from an experiment task, read the protocol,
    the completed experiment manifest, the exact raw run and the analysis
    outputs in this worktree. Scope the results against each hypothesis's

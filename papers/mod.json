@@ -1,13 +1,15 @@
 {
   "id": "papers",
   "name": "Papers",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Prepara un borrador para revisión, redacta una sección, construye un estado del arte con fuentes verificadas o lleva un experimento preregistrado hasta el manuscrito.",
   "min_tinto": "3.6.0",
   "coordinator_picks_flow": true,
   "secrets": {
     "OPENALEX_API_KEY": { "label": "Clave de OpenAlex (búsqueda de literatura)", "url": "https://openalex.org/settings/api" },
-    "S2_API_KEY": { "label": "Clave de Semantic Scholar (búsqueda, citas y pasajes)", "url": "https://www.semanticscholar.org/product/api#api-key-form" }
+    "S2_API_KEY": { "label": "Clave de Semantic Scholar (búsqueda, citas y pasajes)", "url": "https://www.semanticscholar.org/product/api#api-key-form" },
+    "ELSEVIER_API_KEY": { "label": "Clave de Elsevier (Scopus y texto completo de ScienceDirect)", "url": "https://dev.elsevier.com/apikey/manage" },
+    "ELSEVIER_INST_TOKEN": { "label": "Token institucional de Elsevier (texto completo fuera de la red de la universidad; lo da la biblioteca)" }
   },
   "tools": {
     "asta": {
@@ -18,8 +20,8 @@
   "coordinator": "COORDINATOR.md",
   "icon": "icon.svg",
   "stages": {
-    "sources": { "label": "Fuentes", "as": "implementation", "web": true, "tools": ["asta"], "secrets": ["OPENALEX_API_KEY", "S2_API_KEY"] },
-    "sources-review": { "label": "Revisión de fuentes", "as": "review", "web": true, "tools": ["asta"], "secrets": ["OPENALEX_API_KEY", "S2_API_KEY"] },
+    "sources": { "label": "Fuentes", "as": "implementation", "web": true, "tools": ["asta"], "secrets": ["OPENALEX_API_KEY", "S2_API_KEY", "ELSEVIER_API_KEY", "ELSEVIER_INST_TOKEN"] },
+    "sources-review": { "label": "Revisión de fuentes", "as": "review", "web": true, "tools": ["asta"], "secrets": ["OPENALEX_API_KEY", "S2_API_KEY", "ELSEVIER_API_KEY", "ELSEVIER_INST_TOKEN"] },
     "protocol": { "label": "Protocolo", "as": "implementation" },
     "methods-review": { "label": "Revisión metodológica", "as": "review" },
     "prepare": { "label": "Preparación", "as": "implementation" },

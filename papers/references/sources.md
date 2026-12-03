@@ -16,7 +16,8 @@ failure, however plausible it looked.
 - `MAIL=$(git config user.email)`: Crossref and Unpaywall ask for a contact
   address. If it is empty, call Crossref without `mailto` and skip Unpaywall.
 - Keys are optional and come from the environment: `OPENALEX_API_KEY`,
-  `S2_API_KEY`. Tinto sets the ones the user saved. Check with
+  `S2_API_KEY`, `ELSEVIER_API_KEY`, `ELSEVIER_INST_TOKEN`. Tinto sets the
+  ones the user saved. Check with
   `[ -n "$OPENALEX_API_KEY" ]`. Never print a key, write it to a file or
   ask the user for it in a job; name a missing key in your `summary` when
   it limited the search.
@@ -36,6 +37,7 @@ failure, however plausible it looked.
 |---|---|---|
 | OpenAlex (all fields) | `https://api.openalex.org/works?search=<terms>&per-page=25&api_key=$OPENALEX_API_KEY` | Needs the key: search without one is throttled. Add `&filter=from_publication_date:2020-01-01,type:article` to narrow, `&sort=cited_by_count:desc` for the classics. The abstract comes as `abstract_inverted_index`: rebuild it by position. |
 | Semantic Scholar | `-H "x-api-key: $S2_API_KEY" "https://api.semanticscholar.org/graph/v1/paper/search?query=<terms>&limit=25&fields=title,year,venue,externalIds,abstract,citationCount,openAccessPdf"` | Without the key, search is often refused (429); a single paper by id still answers. |
+| Scopus (with `ELSEVIER_API_KEY`) | `-H "X-ELS-APIKey: $ELSEVIER_API_KEY" -H "Accept: application/json" "https://api.elsevier.com/content/search/scopus?query=TITLE-ABS-KEY(<terms>)&count=25"` | Curated, all fields. Field syntax: `AND PUBYEAR > 2019`, `AND DOCTYPE(ar)`, `AND SUBJAREA(COMP)`; URL-encode the query. Records in `search-results.entry` (`dc:title`, `prism:doi`, `eid`, `citedby-count`). Add `-H "X-ELS-Insttoken: $ELSEVIER_INST_TOKEN"` when it is set. |
 | arXiv | `http://export.arxiv.org/api/query?search_query=all:<terms>&max_results=25` | Atom XML. Preprints: look for the published version before citing. |
 | Crossref | `https://api.crossref.org/works?query.bibliographic=<terms>&rows=10&select=DOI,title,author,issued,container-title,type&mailto=$MAIL` | No key. Good fallback for discovery, weak ranking. |
 | IACR ePrint | WebSearch `site:eprint.iacr.org <terms>`, then open the page | No search API. |
@@ -55,6 +57,8 @@ Start from the 5 to 10 most relevant works you already verified.
 - With `S2_API_KEY`, the sentence in which each work cites it:
   `https://api.semanticscholar.org/graph/v1/paper/DOI:<doi>/citations?fields=contexts,intents,isInfluential,title,year,externalIds&limit=100`
   (and `/references` backward).
+- With `ELSEVIER_API_KEY`, Scopus forward: search `query=REFEID(<eid>)`,
+  the `eid` of the work's Scopus record.
 - Fallback: `https://api.opencitations.net/index/v2/citations/doi:<doi>`
   (`/references/doi:<doi>` backward).
 
@@ -87,6 +91,15 @@ The abstract shows what a paper is about; a claim needs the passage.
   Scholar, or the arXiv / ePrint version. Open it and read the part.
 - With `S2_API_KEY`, find the passage for a claim across papers:
   `https://api.semanticscholar.org/graph/v1/snippet/search?query=<the claim>&limit=5`.
+- An Elsevier work (DOI `10.1016/...`) with `ELSEVIER_API_KEY`: the full
+  text through the university's subscription, with the same headers as
+  Scopus and `Accept: text/plain`:
+  `https://api.elsevier.com/content/article/doi/<doi>`. It answers only on
+  the university's network (its VPN) or with `ELSEVIER_INST_TOKEN`; a 403
+  means neither, so go on as below and say so in your `summary`. A body
+  of a few hundred words is the abstract, not the full text. Read it to
+  find the passage; quote only the sentence you need, and never save the
+  text to a file or to the repository.
 - No open copy: say "abstract only" beside what you report it supports,
   and support nothing the abstract does not state.
 

@@ -69,7 +69,10 @@ Crossref, arXiv, Unpaywall, OpenCitations, and the official sources for EU
 law, RFCs and W3C). They work without keys. Search is better with the free
 keys of OpenAlex and Semantic Scholar: save them under **Delivery →
 Ajustes del repositorio → Mod**, where you can also allow the Asta MCP
-server for the source stages (Tinto 3.6.0 or later). Tinto keeps the keys
+server for the source stages (Tinto 3.6.0 or later). With university
+access, an Elsevier key adds Scopus search and, on the university's network
+or with its institutional token, the full text of ScienceDirect articles.
+Tinto keeps the keys
 in the system keyring and gives them only to those stages. Crossref and Unpaywall receive the repository's
 `git config user.email` as the contact address they ask for.
 

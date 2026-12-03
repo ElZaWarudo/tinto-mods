@@ -253,7 +253,11 @@ Both have web access and search through the open APIs of
 
 Two of those APIs work better with a free key: `OPENALEX_API_KEY` (search
 in OpenAlex) and `S2_API_KEY` (Semantic Scholar: search, citation contexts,
-passages, and the `asta` MCP server). The user saves them, and allows
+passages, and the `asta` MCP server). A user with university access may
+also save `ELSEVIER_API_KEY` (Scopus, and ScienceDirect's full text on the
+university's network) and `ELSEVIER_INST_TOKEN` (that full text outside
+it). Those two are not part of the notice below about missing keys.
+The user saves them, and allows
 `asta`, in Tinto: the repository's settings, **Mod**. Tinto then starts
 these two stages with them; `read_settings` `mod.secrets` and `mod.tools`
 say which are saved and allowed. Without them the stages fall back to the

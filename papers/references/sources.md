@@ -30,6 +30,14 @@ failure, however plausible it looked.
   429, or a body that is not the format the source returns (JSON; Atom
   XML for arXiv), wait and retry once, then move to the fallback. One
   request at a time per service; arXiv, one every 3 seconds.
+- Semantic Scholar allows one request per second per key, shared by every
+  job on this machine. Make each call to `api.semanticscholar.org` through
+  this lock, which holds it during the call and one second after:
+  `flock /tmp/tinto-s2.lock sh -c '"$@"; sleep 1' _ curl -sS -w '\n%{http_code}' -H "x-api-key: $S2_API_KEY" "<url>"`.
+  Without `flock`, `sleep 1` after each call. Resolve several works in one
+  call, not one each: `POST /graph/v1/paper/batch?fields=<fields>` with
+  `{"ids": ["DOI:<doi>", "ARXIV:<id>", ...]}` (up to 500). The `asta`
+  tools use the same key but not the lock: call them one at a time.
 
 ## Discover
 

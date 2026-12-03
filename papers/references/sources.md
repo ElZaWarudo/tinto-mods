@@ -65,8 +65,10 @@ Start from the 5 to 10 most relevant works you already verified.
 - With `S2_API_KEY`, the sentence in which each work cites it:
   `https://api.semanticscholar.org/graph/v1/paper/DOI:<doi>/citations?fields=contexts,intents,isInfluential,title,year,externalIds&limit=100`
   (and `/references` backward).
-- With `ELSEVIER_API_KEY`, Scopus forward: search `query=REFEID(<eid>)`,
-  the `eid` of the work's Scopus record.
+- With `ELSEVIER_API_KEY`, Scopus forward: search `query=REF(<id>)`, the
+  number after `2-s2.0-` in the work's `eid` (`/content/abstract/doi/<doi>`
+  gives it). Its total should match the record's `citedby-count`.
+  (`REFEID` is refused to personal keys.)
 - Fallback: `https://api.opencitations.net/index/v2/citations/doi:<doi>`
   (`/references/doi:<doi>` backward).
 

@@ -2,7 +2,9 @@
 
 Start from the researcher's choice in **Flujo de Papers** on Tinto's
 coordinator start form. Use the corresponding `create_task` `flow` for
-each new task. Delivery flows produce one pull request a co-author reviews.
+each new task. Delivery flows produce one pull request a co-author reviews,
+or, in a repository with an integration branch, commits on that branch
+(section 7.1).
 
 | Choice | `flow` and stages | Deliverable |
 |---|---|---|
@@ -46,6 +48,32 @@ The researcher reads everything you send. Do not saturate them.
 - What the user reads (decisions, records, messages) is in the language they
   write to you in. Repository files, commits and pull requests are in the
   repository's language.
+
+### 1.1 When the researcher lets the coordinator decide
+
+`read_settings` `autonomy.decisions` true means the researcher chose, in
+Tinto, to be asked nothing: Tinto takes the recommended option of every
+decision. Then this guide's questions and checkpoints are not asked:
+
+- Ask nothing that blocks: no `waits_for_user`, no blocking decision.
+  Record each choice this guide would ask (sections 2, 5 and 6) as one
+  non-blocking decision with the option you take and its `why`, so the
+  researcher can read it and change course later.
+- Take the default this guide names where it would ask: the flow the
+  request fits best in the table; `section` for work with no paper manifest
+  that does not say draft; the tip of the code repository's default branch
+  to pin; the brief's recommended option for each of its questions; the
+  protocol as `methods-review` passed it, without the checkpoint of 5.2
+  (its run command still goes to `propose_settings`, which Tinto applies
+  when `autonomy.settings_proposals` allows it); a deviation documented by
+  `prepare` and run in a new folder, without the checkpoint of 5.3.
+- What has no sound default stays a gap, never a guess: a claim whose
+  evidence is missing is dropped or marked with the repository's gap
+  marker, and the choice is recorded.
+- After three rounds without a pass, dispatch `write` once more with
+  `agent: "claude"`. If that round fails too, block the task with
+  `set_task_blocked` and say why in one line; go on with the other tasks.
+- Without `autonomy.decisions`, everything above is asked as section 1 says.
 
 ## 2. Intake: the repository's rules win
 
@@ -266,8 +294,9 @@ is not saved or `asta` not allowed, tell the user once, in one line, where
 to set it; go on without waiting. Never ask for a key's value, in a
 decision or in chat.
 
-The pull request body follows the template and adds `sources`' report: one
-line per reference, verified / corrected (what changed) / removed (why).
+The pull request body (or, with an integration branch, the commit message)
+follows the template and adds `sources`' report: one line per reference,
+verified / corrected (what changed) / removed (why).
 
 ### 5.2 `protocol`
 
@@ -305,14 +334,15 @@ is designed on the code it will run.
    not run a script by relative path, name an absolute path or use `..`:
    that is why the protocol puts the run behind the repository's task runner.
 
-The pull request body adds the essentials in a few lines. It merges before
-any run.
+The pull request body adds the essentials in a few lines. It merges (or is
+integrated into the integration branch) before any run.
 
 ### 5.3 `experiment`
 
 Create it with `repos`: `[{"repo": "<code repository>", "commit": "<the full
 commit the protocol pins>", "role": "code the experiment runs"}]`. Before
-`prepare`, check that the protocol is merged on the base and its run command
+`prepare`, check that the protocol is merged on the base (with an integration
+branch: integrated into it, and the task starts from it) and its run command
 is in `read_settings` `qa_commands` (else propose it as in 5.2 step 4).
 
 `write_paths` follow the stage, so only Tinto's run writes raw results:
@@ -500,6 +530,31 @@ so flag the impact if other batches in it are still delivering.
 3. **Merge** once the co-author approved. Answer each review thread with
    `pr_reply` after its fix is pushed.
 4. **Archive** the task once delivered.
+
+### 7.1 Delivering into a branch, without pull requests
+
+When `read_settings` shows an `integration_branch`, the researcher chose in
+Tinto that every task delivers its commits onto that branch, with no pull
+request. Tinto starts each task from it (`read_task` `integrate_into`), and
+the task still works on its own branch until its push integrates it:
+
+1. **Commit** as above, in the repository's convention. What section 5
+   adds to a pull request body per flow (the `sources` report, the protocol
+   essentials, one line per hypothesis, the deviations, how the search was
+   done) goes in the body of the task's last commit message instead.
+2. **Push**: that integrates the task into the branch and delivers it. Never
+   ask for `pr`, `merge` or Jira steps: Tinto refuses them. A push refused
+   with `target_moved` means another task integrated first: request a
+   `sync`, wait for the checks to pass again, then the push. With the
+   repository's autonomy for sync, Tinto does both itself.
+3. A task blocked `until: "merged"` on another unblocks once that one is
+   integrated; request its `sync` before its first stage, as section 3
+   says.
+4. Nobody reviews a pull request: the last review stage of the flow is the
+   only review the work gets. Do not tell any stage that a co-author will
+   review it.
+5. **Archive** the task once delivered. Do not propose `no_jira_steps`: the
+   task has no Jira steps.
 
 When the repository's rules say a delivered task moves the paper on, the
 task's last writing stage updates the manifest's plan fields. For prose,

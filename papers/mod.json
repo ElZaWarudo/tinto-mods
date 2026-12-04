@@ -1,7 +1,7 @@
 {
   "id": "papers",
   "name": "Papers",
-  "version": "0.8.4",
+  "version": "0.9.0",
   "description": "Prepara un borrador para revisión, redacta una sección, construye un estado del arte con fuentes verificadas o lleva un experimento preregistrado hasta el manuscrito.",
   "min_tinto": "3.6.0",
   "coordinator_picks_flow": true,
@@ -70,7 +70,7 @@
     },
     "no_jira_steps": true,
     "bootstrap": "flock ~/.TinyTeX.lock sh -c 'command -v latexmk >/dev/null && exit 0; t=~/.TinyTeX/bin/x86_64-linux; if [ ! -e ~/.TinyTeX ]; then rm -rf ~/.TinyTeX.part && mkdir -p ~/.TinyTeX.part ~/.local/bin && curl -fsSL https://github.com/rstudio/tinytex-releases/releases/download/daily/TinyTeX-2-linux-x86_64.tar.xz | tar -xJ -C ~/.TinyTeX.part && mv ~/.TinyTeX.part/.TinyTeX ~/.TinyTeX && rmdir ~/.TinyTeX.part || exit 1; fi; [ -x $t/latexmk ] || { echo \"~/.TinyTeX existe pero no tiene latexmk\"; exit 1; }; $t/tlmgr option sys_bin ~/.local/bin && $t/tlmgr path add && bash -lc \"command -v latexmk\" || { echo \"latexmk no queda en el PATH de los trabajos (~/.local/bin)\"; exit 1; }'",
-    "verification": "Run the repository's consistency check and build the PDF for prose changes. Review the prose against its sources, including the protocol, raw outputs and analysis for experimental claims. A co-author reviews each pull request before merge."
+    "verification": "Run the repository's consistency check and build the PDF for prose changes. Review the prose against its sources, including the protocol, raw outputs and analysis for experimental claims. When the repository delivers through pull requests, a co-author reviews each one before merge."
   },
   "settings_reason": "DeepSeek redacta mediante OpenCode y Claude Opus revisa. Puedes cambiar los modelos por etapa. Las tareas del plan del artículo terminan al fusionar el PR. Para compilar el PDF, la primera tarea instala TinyTeX en ~/.TinyTeX en Linux x86_64 o WSL, sin permisos de administrador. Descarga unos 1,8 GB, ocupa unos 5 GB y tarda unos 10 minutos."
 }

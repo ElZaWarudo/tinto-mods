@@ -83,6 +83,14 @@ Papers runs the repository's checks and builds the PDF when the manuscript
 changes. The PR merge completes tasks from the paper plan. Jira steps
 apply when the task comes from a Jira issue.
 
+To be asked nothing, turn on **Decisiones** (and the steps you want taken
+alone) under **Delivery → Ajustes del repositorio → Autonomía**: the
+coordinator then records its choices instead of asking, and skips the
+protocol checkpoint. To deliver every task as commits on one branch with no
+pull request, set **Entregar en una rama, sin PR** in the same settings
+(Tinto 3.10.1 or later): each task starts from that branch and its push
+integrates it there.
+
 Papers needs Tinto 3.6.0 or later. A ficha from the backlog whose flow
 needs pinned code repositories (Protocolo, Experimento, prose about code)
 needs Tinto 3.8.0.

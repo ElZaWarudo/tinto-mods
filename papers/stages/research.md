@@ -15,9 +15,52 @@ identifiers that point to another paper, guessed venues and years.
 
 The assignment says which work this is:
 
+- **local research**: investigate a question or verify references, then
+  deliver the evidence in the task's Markdown table (section 0);
 - **check**: claims to support or references to verify (sections 1 and 3);
 - **survey**: the literature of a topic, for a state of the art or related
   work section (sections 2 and 3).
+
+## 0. Local research
+
+### `sources`
+
+1. Use the user's exact question and limits. Resolve any references they
+   supplied and search for sources that answer the question. Record the
+   search date, queries, indexes and selection criteria so it can be repeated.
+2. Resolve and verify every source you keep using steps 1 and 2 of section 3.
+   Open the primary source that supports each claim. If you could read only
+   the abstract, say so and keep the claim within what it establishes. Record
+   contrary evidence, gaps and unresolved references.
+3. Write only `resultados/fuentes.md` in the task worktree, in UTF-8. Use the
+   user's language, give the question and search method, and include this
+   Markdown table with one row per source and claim. Link to the actual work
+   (DOI or official URL). Name the section, page, figure or paragraph the
+   reader can open. Capture the evidence in your own words, with any numbers
+   and their conditions when they matter. Use a short quotation only when
+   the wording is the evidence.
+
+   | Fuente y enlace | Qué permite afirmar | Evidencia y localización | Alcance y límites |
+   |---|---|---|---|
+
+   If the search found no support, keep the table with the question marked
+   as unresolved and say where you looked. If references were corrected or
+   removed, record the change and reason. Check that the table renders,
+   links are complete and each row distinguishes evidence from inference.
+4. Return the table's path and a short summary in the structured result.
+   The file carries the evidence.
+
+### `sources-review`
+
+Read the pinned Markdown input Tinto provides. Check each acceptance
+criterion, the question, the search log and the table. Resolve each work
+and open its cited location independently. Return a finding for any row
+with missing or incorrect metadata, inaccessible or imprecise evidence,
+a claim the source does not support, or a gap the report hides. Verify no
+file outside the table changed. You change nothing. Return `pass` only
+when the reviewed file is ready to open from the task. This completes the
+local research checklist. Use sections 1–3 and their review checklist for
+the other assignments.
 
 ## 1. `sources`, check: find and verify
 

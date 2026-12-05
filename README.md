@@ -1,8 +1,7 @@
 # Tinto mods
 
-Mods for [Tinto](https://github.com/ElZaWarudo/tinto)'s Delivery: flows that
-take a batch of work from a branch to a merged pull request, each one shaped
-for a kind of work.
+Mods for [Tinto](https://github.com/ElZaWarudo/tinto)'s Delivery. Each flow
+describes the stages and deliverable for a kind of work.
 
 Delivery always runs the same engine: one worktree and branch per task, jobs
 by stage (scope, implementation, review...), Tinto's checks, rounds when work
@@ -17,8 +16,9 @@ few Delivery settings:
 - the settings the mod needs, which Tinto proposes to you when you choose the
   mod for a repository. Nothing changes until you approve them.
 
-A mod is never code. Tinto runs nothing from it, and its work is always a
-diff you review in a git repository.
+A mod describes the work. Tinto runs the selected stages and repository
+checks. A flow can deliver versioned changes or a local file the user opens
+from its task.
 
 This repository is a **catalog**: a git repository with one mod per folder.
 Tinto ships with it already added.
@@ -57,7 +57,7 @@ experiment or subject when the paper plan leaves it open.
 | Borrador para revisión | Alcance → Redacción → Revisión editorial. Produces a local draft and its saved PDF, with no commit or PR: Tinto marks it «Borrador listo» once the review passed, the checks passed and the PDF was saved on its latest writing, and keeps it for the next revision. |
 | Experimento y redacción | Preparación → Ejecución → Análisis, then the Redacción stages. Produces evidence and a manuscript section or results report in the same PR. Start here once the protocol has been preregistered. |
 | Protocolo | Protocolo → Revisión metodológica. You approve the reviewed protocol for preregistration. |
-| Investigación de fuentes | Fuentes → Revisión de fuentes. Produces verified bibliography entries. |
+| Investigación de fuentes | Fuentes → Revisión de fuentes. Produces a reviewed Markdown table with sources, links, evidence and gaps. Open it with **Abrir resultado** on the task. Use **Encargo** for a standalone question. |
 | Estado del arte | Fuentes → Revisión de fuentes, then the Redacción stages. Searches the literature of a topic, verifies each source and writes the section that cites them, in one PR. |
 
 Work written as fichas in the repository's backlog (**Crear tareas**) runs
@@ -81,7 +81,7 @@ an OpenCode `provider/model` in **Modelo de redacción** for one batch, or
 change the Redacción stage in the repository settings for future batches.
 Papers runs the repository's checks and builds the PDF when the manuscript
 changes. The PR merge completes tasks from the paper plan. Jira steps
-apply when the task comes from a Jira issue.
+apply when a publishing task comes from a Jira issue.
 
 To be asked nothing, turn on **Decisiones** (and the steps you want taken
 alone) under **Delivery → Ajustes del repositorio → Autonomía**: the
@@ -91,9 +91,7 @@ pull request, set **Entregar en una rama, sin PR** in the same settings
 (Tinto 3.10.1 or later): each task starts from that branch and its push
 integrates it there.
 
-Papers needs Tinto 3.6.0 or later. A ficha from the backlog whose flow
-needs pinned code repositories (Protocolo, Experimento, prose about code)
-needs Tinto 3.8.0.
+Papers needs Tinto 4.0.0 or later.
 
 ## Building your own mod
 
@@ -139,6 +137,7 @@ lists the rest. `stages`, `flows` and `start` need Tinto 2.1.0.
 | `stages` | Optional. The mod's own stages, by id (`[a-z0-9-]+`, not a built-in role such as `review` or `qa`): `{"label": "…", "as": "…", "web": true}`, plus `"tools": ["…"]` and `"secrets": ["…"]` naming the mod's `tools` and `secrets` its jobs get. `as` is the built-in behaviour it has: `explore` (reads, its findings are questions), `implementation` (writes), `review` (reads, findings send work back), `qa` (writes a record the user reads and reports problems on) or `command` (Tinto runs one of the repository's allowed commands; it passes on exit 0). `web` gives its jobs web access. |
 | `flows` | Optional. Ordered lists of stages a task can be created with: `{"label": "…", "stages": ["…"]}`, mixing the mod's stages and the built-in `explore`, `tests`, `implementation`, `review`, `qa`. The next stage is the first without a passing attempt; work sent back goes to the nearest earlier stage that writes. Add `"delivers": "draft"` (Tinto newer than 2.2.0) for a flow whose tasks end with a reviewed local draft instead of a pull request: it needs a stage that writes and one that reviews, and Tinto delivers its task once the last review passed, the checks passed and every `documents` file was saved on the latest writing. Older Tinto ignores it. |
 | `coordinator_picks_flow` | Optional, `true` (Tinto 3.6.0 or later): a task started from the repository's backlog waits for the coordinator to give it one of the mod's flows; Tinto starts no stage on it. |
+| `flows.<id>.files` | Relative UTF-8 files exchanged between stages. Set `"output": "resultados/fuentes.md"` on the producer and `"input": "resultados/fuentes.md"` on the consumer. With `"local_result": true` and `"min_tinto": "4.0.0"`, the last stage must be a review with that input. Tinto delivers the file when its current contents passed review and the checks pass on the same version. The task keeps the file in its worktree and opens it directly. |
 | `secrets` | Optional (Tinto 3.6.0 or later). Credentials only the user has, by the environment variable a stage's jobs get them in: `{"MY_API_KEY": {"label": "…", "url": "where to get it"}}`. The name is upper case, ends in `_KEY` or `_TOKEN` and is not a variable an agent reads for itself. The user saves each value in the repository's settings; Tinto keeps it in the system keyring, per mod. |
 | `tools` | Optional (Tinto 3.6.0 or later). Remote MCP servers: `{"my-tool": {"label": "…", "mcp": {"url": "https://…", "headers": {"x-api-key": "MY_API_KEY"}}}}`, each header carrying one of the mod's `secrets`. The user allows each tool per repository, and again when its address changes. A job gets a tool only when it is allowed and its secrets are saved. Tinto starts no program for a tool. |
 | `start` | Optional. Up to five questions shown as a short form when the user starts a batch: `{"id", "label", "options"}` (a fixed choice), `{"id", "label", "from"}` (a choice among the repository's files matching a glob) or free text, with `"optional": true` when it may be left empty. The coordinator receives the answers as its first message. |

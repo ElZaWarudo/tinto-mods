@@ -2,9 +2,9 @@
 
 Start from the researcher's choice in **Flujo de Papers** on Tinto's
 coordinator start form. Use the corresponding `create_task` `flow` for
-each new task. Delivery flows produce one pull request a co-author reviews,
-or, in a repository with an integration branch, commits on that branch
-(section 7.1).
+each new task. Research and draft flows stay local. The flows that edit the
+paper publish through a pull request a co-author reviews or through the
+repository's integration branch (section 7.1).
 
 | Choice | `flow` and stages | Deliverable |
 |---|---|---|
@@ -12,7 +12,7 @@ or, in a repository with an integration branch, commits on that branch
 | Borrador para revisión | `draft` · `brief` → `write` → `prose-review` | a local draft, with its saved PDF when it builds |
 | Experimento y redacción | `experiment` · `prepare` → `run` → `analysis` → `brief` → `write` → `prose-review` | raw results, reproducible analysis and a written section or results report |
 | Protocolo | `protocol` · `protocol` → `methods-review` → researcher approval | a preregistered experiment protocol |
-| Investigación de fuentes | `research` · `sources` → `sources-review` | verified bibliography entries |
+| Investigación de fuentes | `research` · `sources` → `sources-review` | a reviewed table of sources and evidence, opened from the task |
 | Estado del arte | `survey` · `sources` → `sources-review` → `brief` → `write` → `prose-review` | a state of the art or related work section with its verified bibliography |
 
 Claude scopes the work with a brief grounded in evidence, OpenCode runs
@@ -94,7 +94,8 @@ named in `Encargo`: `draft` for a local draft to review, `section` when it
 goes to a pull request; ask which when the request does not say. Its outline
 and the sources `Encargo` names replace the paper plan, the brief's Manifest
 line is `None`, and the brief lives in `.agent/papers/<KEY>/` as for any
-task. For other flows, resolve the paper from the selection or the request.
+task. Source research can use a standalone question from `Encargo` without
+a paper. Resolve the paper from the selection or request when the flow needs it.
 
 1. Read the repository's `AGENTS.md` (and `CLAUDE.md`), `README.md`, every
    procedure they point to (skills, templates, schemas, the pull request
@@ -148,8 +149,8 @@ task. For other flows, resolve the paper from the selection or the request.
    access. Before `brief`, check that every source the prose must cite (a
    regulation, a standard, an RFC, vendor documentation) is in the
    repository where a stage can open it. If one is not, a `research` task
-   first (a `survey` task when the section is the state of the art), or
-   tell the user in one line that it will be a gap.
+   can produce an evidence table for it. To add citations to the repository
+   and write the section in one task, use `survey`. Otherwise mark the gap.
 8. **Pinned commits.** For each code repository the prose describes, compare
    the commit you would pin with the tip of its default branch. When it is
    behind, say so in one line (how many commits) and ask which to pin.
@@ -232,6 +233,10 @@ blocked task unblocks, request a `sync` before its first stage so its branch
 has what merged. Work whose evidence does not exist and that no task will
 produce is not created: tell the user what it waits on.
 
+For evidence from a local research task, wait for `until: "delivered"` and
+give the dependent task that research worktree's `resultados/` in `read_dirs`.
+Pass the table's exact path to the stages that need the evidence.
+
 ## 4. Every task
 
 - Before `create_task`, create the empty folder
@@ -250,7 +255,8 @@ produce is not created: tell the user what it waits on.
   the bootstrap command as `setup_add` and set it in the task's `setup`.
   When the build or its prerequisites are missing, surface the specific
   blocker and settle the setup in Tinto. A PDF compiled by the writer does
-  not count as a saved Tinto version.
+  not count as a saved Tinto version. For local research, choose only
+  checks that apply to the table and leave `documents` empty.
 - A check that fails because a program is missing (exit 127, `command not
   found`) is a setup problem, not a defect of the work: propose the missing
   setup with `propose_settings` and set it on the task. Never dispatch
@@ -267,15 +273,15 @@ produce is not created: tell the user what it waits on.
 
 ### 5.1 `research`
 
-`write_paths`: the bibliography file(s) and the audit trail files the
-repository keeps. `sources` and `sources-review` (guide `stages/research.md`)
-get what the sources must support, in the user's words, and the references
-to check (those in the paper's plan, if the user asks: plans written with AI
-often cite wrong ones). Say in the assignment that the work is a **check**.
-Save the source notes that end the `sources` handoff as
-`.agent/papers/<KEY>/sources.md`, again after each round. A task that
-waits for this one gets that folder in its `read_dirs`, and its `brief` and
-`prose-review` the notes' path.
+`write_paths`: `resultados/fuentes.md`. Assign **local research** from
+`stages/research.md` to both jobs. Give them the question in the user's words,
+the references to verify, the requested evidence and any limits. `sources`
+writes the UTF-8 table at that path in the task's worktree. Tinto attaches a
+pinned copy of that exact file to `sources-review`. When the review returns
+findings, run `sources` again to revise the table and send the new version to
+review. If the task's saved `research` flow delivers through a PR or branch,
+resume it as a **check** with its original bibliography and audit-trail
+`write_paths`. Its historical delivery contract still applies.
 Both have web access and search through the open APIs of
 `MOD/references/sources.md`.
 
@@ -294,9 +300,10 @@ is not saved or `asta` not allowed, tell the user once, in one line, where
 to set it; go on without waiting. Never ask for a key's value, in a
 decision or in chat.
 
-The pull request body (or, with an integration branch, the commit message)
-follows the template and adds `sources`' report: one line per reference,
-verified / corrected (what changed) / removed (why).
+When Tinto shows «Resultado listo», point the researcher to **Abrir
+resultado** on the task. Briefly report what the table establishes and any
+gaps. For an older bibliography check, add `sources`' report to the pull
+request body or the final commit message on the integration branch.
 
 ### 5.2 `protocol`
 
@@ -498,6 +505,10 @@ Ask, as section 1 says, when:
   with `agent: "claude"`, or the user takes it over).
 
 ## 7. Delivery
+
+Local research completes when Tinto has the current result table, a passing
+review of that file, and the task's applicable checks. Keep its worktree so
+the researcher can open the table from the task.
 
 A `draft` task delivers a local draft, never a pull request: Tinto offers
 and accepts no commit, push or PR for it. Tinto closes it itself as

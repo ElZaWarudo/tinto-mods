@@ -1,9 +1,9 @@
 {
   "id": "papers",
   "name": "Papers",
-  "version": "0.9.0",
-  "description": "Prepara un borrador para revisión, redacta una sección, construye un estado del arte con fuentes verificadas o lleva un experimento preregistrado hasta el manuscrito.",
-  "min_tinto": "3.6.0",
+  "version": "0.10.0",
+  "description": "Investiga fuentes con una tabla revisada, prepara un borrador, redacta un estado del arte o lleva un experimento preregistrado hasta el manuscrito.",
+  "min_tinto": "4.0.0",
   "coordinator_picks_flow": true,
   "secrets": {
     "OPENALEX_API_KEY": { "label": "Clave de OpenAlex (búsqueda de literatura)", "url": "https://openalex.org/settings/api" },
@@ -32,7 +32,15 @@
     "prose-review": { "label": "Revisión editorial", "as": "review" }
   },
   "flows": {
-    "research": { "label": "Investigación de fuentes", "stages": ["sources", "sources-review"] },
+    "research": {
+      "label": "Investigación de fuentes",
+      "stages": ["sources", "sources-review"],
+      "local_result": true,
+      "files": {
+        "sources": { "output": "resultados/fuentes.md" },
+        "sources-review": { "input": "resultados/fuentes.md" }
+      }
+    },
     "survey": { "label": "Estado del arte", "stages": ["sources", "sources-review", "brief", "write", "prose-review"] },
     "protocol": { "label": "Protocolo", "stages": ["protocol", "methods-review"] },
     "experiment": { "label": "Experimento y redacción", "stages": ["prepare", "run", "analysis", "brief", "write", "prose-review"] },

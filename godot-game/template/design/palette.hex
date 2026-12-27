@@ -1,0 +1,2 @@
+; The game's palette: one colour per line, as six hex digits (rrggbb).
+; Lines that are not six hex digits are ignored.

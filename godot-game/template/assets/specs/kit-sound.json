@@ -1,0 +1,10 @@
+{
+  "id": "kit-sound",
+  "kind": "audio",
+  "brief": "The kit's sample: a one-bar loop of three tracks. Not part of the game.",
+  "used_in": "",
+  "files": ["assets/audio/kit-sound.wav"],
+  "source": { "tool": "gamekit" },
+  "seconds": [1.5, 2.5],
+  "loop": true
+}

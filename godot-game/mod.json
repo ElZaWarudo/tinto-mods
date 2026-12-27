@@ -1,0 +1,53 @@
+{
+  "id": "godot-game",
+  "name": "Juegos con Godot",
+  "version": "0.2.0",
+  "description": "Desarrolla un juego en Godot en tu máquina: mecánicas con pruebas y capturas, guion, sprites y audio escritos como texto y construidos con Godot, y modelos 3D, todo contra la biblia del juego.",
+  "min_tinto": "5.5.0",
+  "coordinator_picks_flow": true,
+  "coordinator": "COORDINATOR.md",
+  "icon": "icon.svg",
+  "tools": {
+    "godot": {
+      "label": "Godot: ejecuta el juego y lee su salida (programa local, necesita Node.js)",
+      "mcp": { "command": ["npx", "-y", "@coding-solo/godot-mcp@0.1.1"] }
+    }
+  },
+  "built_in_tools": { "qa": ["godot"] },
+  "stages": {
+    "story-write": { "label": "Guion", "as": "implementation" },
+    "story-review": { "label": "Revisión de continuidad", "as": "review" },
+    "sprite": { "label": "Sprites", "as": "implementation" },
+    "model": { "label": "Modelo 3D", "as": "implementation" },
+    "audio": { "label": "Audio", "as": "implementation" },
+    "asset-review": { "label": "Revisión del recurso", "as": "qa" }
+  },
+  "flows": {
+    "story": { "label": "Historia", "stages": ["story-write", "story-review"] },
+    "sprite": { "label": "Sprites", "stages": ["sprite", "asset-review"] },
+    "model": { "label": "Modelo 3D", "stages": ["model", "asset-review"] },
+    "audio": { "label": "Audio", "stages": ["audio", "asset-review"] }
+  },
+  "start": [
+    {
+      "id": "lane",
+      "label": "Tipo de trabajo",
+      "options": [
+        "Preparar el repositorio",
+        "Planificar un hito",
+        "Mecánica",
+        "Historia",
+        "Sprites",
+        "Modelo 3D",
+        "Audio"
+      ]
+    },
+    { "id": "notes", "label": "Encargo", "optional": true }
+  ],
+  "settings": {
+    "qa_browser": false,
+    "probes_add": ["godot --version"],
+    "verification": "Run the repository's Godot import, its test suite and the kit's asset check. Mechanics are verified by tests and by captures of the running scene. Sprites, models and audio are verified against their spec and the game bible, and the user judges how they look and sound from the record."
+  },
+  "settings_reason": "La QA de este workbench no usa navegador: comprueba el juego con Godot desde la línea de comandos y deja capturas en el registro. «godot --version» pasa a ser una comprobación del entorno: mientras Godot no esté instalado, los trabajos esperan en vez de fallar. El comando que lo instala y el resto de comprobaciones los propone el coordinador cuando lee el repositorio."
+}

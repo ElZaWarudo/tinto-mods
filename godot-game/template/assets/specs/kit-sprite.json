@@ -1,0 +1,12 @@
+{
+  "id": "kit-sprite",
+  "kind": "sprite",
+  "brief": "The kit's sample: a coin turning, two frames. Not part of the game.",
+  "used_in": "",
+  "files": ["assets/sprites/kit-sprite.png"],
+  "source": { "tool": "gamekit" },
+  "frame": [8, 8],
+  "frames": 2,
+  "palette": false,
+  "hard_alpha": true
+}

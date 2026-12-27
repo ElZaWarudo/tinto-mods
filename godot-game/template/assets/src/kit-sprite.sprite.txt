@@ -1,0 +1,26 @@
+; The kit's sample: a coin, two frames of 8x8. It shows the format and lets
+; the repository's check prove the kit runs. Delete it with its spec and its
+; PNG once the game has sprites of its own.
+size 8 8
+color . transparent
+color k 1a1c2c
+color y f4b41b
+color w fff4c2
+frame
+..kkkk..
+.kyyyyk.
+kywyyyyk
+kywyyyyk
+kyyyyyyk
+kyyyyyyk
+.kyyyyk.
+..kkkk..
+frame
+...kk...
+..kyyk..
+..kwyk..
+..kwyk..
+..kyyk..
+..kyyk..
+..kyyk..
+...kk...

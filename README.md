@@ -41,6 +41,7 @@ Complementos says so and you update it.
 | Mod | What it does |
 |---|---|
 | [`papers`](papers/) | Research, preregister, run experiments and write academic papers. |
+| [`godot-game`](godot-game/) | Develop a Godot game: mechanics, story, sprites, 3D models and audio. |
 
 ### Start a Papers batch
 

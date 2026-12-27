@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Juegos con Godot</title>
+  <!-- A game pad: the cross in cream, one button in terracotta -->
+  <rect width="64" height="64" fill="#2a1a10"/>
+  <path d="M12 22H52V42H12Z" fill="#faf1e8"/>
+  <path d="M19 29H23V25H27V29H31V33H27V37H23V33H19Z" fill="#2a1a10"/>
+  <rect x="37" y="30" width="5" height="5" fill="#b9a58c"/>
+  <rect x="44" y="25" width="5" height="5" fill="#c74f28"/>
+</svg>

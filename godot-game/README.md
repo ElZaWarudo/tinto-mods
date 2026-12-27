@@ -6,7 +6,7 @@ is made on your machine, with no paid service: each kind of work ends as
 files in the game's repository, checked by a command, with evidence you
 judge in Tinto.
 
-**Status: draft, 0.3.0.** The kit's scripts run on Godot 4.8 on Windows. No
+**Status: draft, 0.4.0.** The kit's scripts run on Godot 4.8 on Windows. No
 Delivery task has used the workbench yet. The first task in a repository
 (**Preparar el repositorio**) runs each script again and reports what fails.
 
@@ -14,6 +14,12 @@ It needs a Tinto newer than the 5.5.0 release: 5.5.0 and earlier do not know
 local tools and show this mod as invalid.
 
 ## What you need
+
+You can start from an empty folder: add it to Tinto as a project, which offers
+to create it, and choose this workbench. The first task creates the Godot
+project, the game bible and the kit. If the repository is not on GitHub, the
+coordinator offers to create a private one, because Delivery publishes each
+task there; that needs the `gh` command, signed in.
 
 | For | You need |
 |---|---|
@@ -57,7 +63,7 @@ beyond it; put files made elsewhere in the repository with a spec that says
 
 | Tipo de trabajo | Stages | What you get |
 |---|---|---|
-| Preparar el repositorio | Implementación → Revisión | The game bible (`design/`), the kit (`addons/gamekit/`) and the checks |
+| Preparar el repositorio | Implementación → Revisión | The Godot project when there is none, the game bible (`design/`), the kit (`addons/gamekit/`) and the checks |
 | Planificar un hito | Implementación → Revisión | `design/plan.md`: one slice you can play, its tasks in order and what is cut |
 | Mecánica | Pruebas → Implementación → Revisión → QA | Gameplay code with tests, captures of the scene running, and the command to play it yourself |
 | Historia | Guion → Revisión de continuidad | Story files in the format your repository uses |

@@ -87,12 +87,14 @@ never include it in another task's `write_paths`.
 
 Your first message carries the user's answers: **Tipo de trabajo** and the
 optional **Encargo**. With no answers, the work comes from the repository's
-backlog (section 3.2).
+backlog (section 3.3).
 
 1. Make sure the machine has what the work needs (section 3.1).
-2. Read the repository's `AGENTS.md`, `README.md` and `project.godot`. Where
-   the repository and this guide disagree, the repository wins: follow it and
-   tell the user in one line.
+2. Read the repository's `AGENTS.md`, `README.md` and `project.godot`, the
+   ones it has. With no `project.godot` it is a new game: the preparation
+   task creates it, so never ask the user to. Where the repository and this
+   guide disagree, the repository wins: follow it and tell the user in one
+   line.
 3. Check the repository is prepared: the four bible files, `design/palette.hex`
    and `addons/gamekit/check_assets.gd` exist, and `read_settings` `checks`
    has the kit's check. When anything is missing, the first task is
@@ -167,7 +169,28 @@ programs in the task's checks, so set them (section 5) before you dispatch a
 Codex job. Keep the default access: in a read-only sandbox Godot cannot
 write its cache.
 
-### 3.2 Work from the backlog
+### 3.2 A repository on GitHub
+
+Delivery publishes each task and the next ones start from what is merged, so
+the repository needs a remote. When `git remote` prints nothing, ask once, as
+a blocking question, whatever the repository's autonomy: create a **private**
+repository on their GitHub account with the folder's name (recommended), use
+one they give you, or stay local. Say what gets uploaded: the project's
+commits.
+
+- On their yes: `gh repo create <name> --private --source . --remote origin --push`
+  from the main checkout. Never public, and never without that yes. When `gh`
+  is missing or not signed in, tell the user which of the two it is and that
+  `gh auth login` signs them in; the sign-in is theirs.
+- When they stay local, tasks stop at their commit and the ones that wait for
+  a merge stay blocked: tell them so in one line.
+
+With no commit at all (`git rev-parse HEAD` fails), a task has nothing to
+start from. In an empty folder, make the first one yourself:
+`git commit --allow-empty -m "Proyecto nuevo"`. When there are files, ask the
+user before you commit them.
+
+### 3.3 Work from the backlog
 
 A ficha is one task. `list_work_items` with `source: "backlog"`,
 `read_work_item` for each one the user selected, and `start_work_item` to
@@ -212,7 +235,8 @@ criteria are the task's, and tell the last one to check each of them.
 ## 4. Preparing the repository
 
 One task, on the built-in stages, with `write_paths`: `design/**`,
-`addons/gamekit/**`, `assets/**`, `.gitattributes`, `.gitignore`. Assign
+`addons/gamekit/**`, `assets/**`, `.gitattributes`, `.gitignore`, and, when
+there is no `project.godot`, `project.godot` and `scenes/**`. Assign
 `implementation` with `MOD/stages/prepare.md`, then `review` with the same
 file, each with the task's `.agent/godot-game/<KEY>/` folder as the place
 for the sample contact sheet. The task has no gameplay to test first: its
@@ -220,8 +244,8 @@ acceptance is that every kit script runs on this machine, and `review`
 verifies it by running them.
 
 Work that starts from a brainstorm brings the answers in its ficha (section
-3.2). Otherwise, fill the bible with the user, not for them. Ask what only they know in one
-`request_decisions`, at most three blocking questions: the pillars and core
+3.3). Otherwise, fill the bible with the user, not for them. Ask what only
+they know in one `request_decisions`, at most three blocking questions: the pillars and core
 loop, the art style with the sprite size and palette, and the tone of the
 story. Leave every section you cannot fill marked `TBD`; a lane whose bible
 file is `TBD` asks before its first task.

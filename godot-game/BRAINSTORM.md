@@ -21,6 +21,10 @@ that holds this file: read it, never write in it.
 
 ## Before the first answer
 
+An empty repository is a new game: there is nothing to read, and nothing to
+ask the user to set up. The first ficha creates the Godot project (see "The
+fichas"). Start at step 1.
+
 Read the repository: `project.godot`, `design/` and the scenes there are.
 With a filled `design/game.md` the game already exists: its pillars, look and
 palette are settled. Explore only what the idea adds, and start at step 2.
@@ -128,8 +132,17 @@ names for them, one per question: `<that folder>/<slug>/`.
    again, Esc closes.
 
 When Godot is blocked by your sandbox, ask to run it outside the sandbox.
-When it is not installed or the user says no, say so and go on in words:
-never claim that something you did not run works.
+
+When it is not installed, offer to install it before the first prototype: one
+line saying it is the free engine the game runs on, then run the command
+outside the sandbox, which asks the user. On Windows
+`winget install --id GodotEngine.GodotEngine -e --accept-source-agreements --accept-package-agreements`,
+on macOS `brew install --cask godot`; on Linux, ask them to install it with
+their distribution's package. A program just installed may not be on your
+`PATH` yet: on Windows look in `%LOCALAPPDATA%\Microsoft\WinGet\Links`.
+
+When the user says no, go on in words: never claim that something you did not
+run works.
 
 Keep `<that folder>/notes.md` up to date after each choice: what won and its
 values, what lost and why in the user's words. It is your memory if the
@@ -164,11 +177,14 @@ code block under `## Partitura`, never as an attached file.
 
 **The first ficha, when the repository has no filled `design/game.md`**, is
 `Preparar el repositorio`, and every other depends on it. It holds the whole
-answer, so nobody asks the user again: the pillars, the core loop, the base
-resolution and input actions, the style with its sprite sizes, the palette as
+answer, so nobody asks the user again: the game's name, whether it is 2D or
+3D, the pillars, the core loop, the base resolution and input actions, the
+style with its sprite sizes, the palette as
 `rrggbb` values, the tone of the story, the mood of the audio, then the
 milestone (the slice, its tasks in order, the cut). Mark `TBD` what was never
-discussed: do not fill it in. In a repository that already has its bible, a
+discussed: do not fill it in. With no `project.godot` in the repository, this
+ficha also creates the Godot project, and one of its criteria is that the game
+opens. In a repository that already has its bible, a
 `Preparar el repositorio` ficha that only updates `design/plan.md` replaces it.
 
 Then the slice's own: its mechanics, sprites, sounds and scenes. Size sprites

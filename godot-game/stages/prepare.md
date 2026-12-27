@@ -10,6 +10,23 @@ looks like a pass.
 
 ## `implementation`
 
+**First, the Godot project.** With no `project.godot` in the repository, this
+is a new game and you create it:
+
+- Copy `MOD/template/project/` to the repository's root: `project.godot` and
+  an empty starting scene, `scenes/main.tscn`. Never replace a file that is
+  already there.
+- In `project.godot`, set `config/name` to the game's name (the repository's
+  folder name when the assignment gives none) and the base resolution, with
+  the window override at a whole multiple of it. Keep the input events and
+  rename their actions to the ones the game uses; remove the ones it does
+  not. For a 3D game, make the scene's root a `Node3D` and remove the
+  `[rendering]` section.
+- Say in `handoff` that the project is new, and which of these values came
+  from the assignment and which are defaults.
+
+Then, in every repository:
+
 1. Copy `MOD/template/addons/gamekit/` to `addons/gamekit/` unchanged.
 2. Copy `MOD/template/design/` to `design/` where a file does not exist yet.
    Fill each section from what the assignment gives (the user's answers) and
@@ -29,6 +46,8 @@ looks like a pass.
 7. Run each command, in this order. Together they run every kit script that
    needs no display.
    - `GODOT --version` (the kit needs 4.5 or later)
+   - `GODOT --headless --path . --quit-after 5`, only when you created the
+     project: it starts the game's scene
    - `GODOT --headless --path . --script res://addons/gamekit/make_sprite.gd -- --spec kit-sprite`
    - `GODOT --headless --path . --script res://addons/gamekit/make_audio.gd -- --spec kit-sound`
    - `GODOT --headless --path . --import`

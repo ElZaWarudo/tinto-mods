@@ -1,11 +1,12 @@
 {
   "id": "godot-game",
   "name": "Juegos con Godot",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Desarrolla un juego en Godot en tu máquina: mecánicas con pruebas y capturas, guion, sprites y audio escritos como texto y construidos con Godot, y modelos 3D, todo contra la biblia del juego.",
   "min_tinto": "5.5.0",
   "coordinator_picks_flow": true,
   "coordinator": "COORDINATOR.md",
+  "brainstorm": "BRAINSTORM.md",
   "icon": "icon.svg",
   "tools": {
     "godot": {

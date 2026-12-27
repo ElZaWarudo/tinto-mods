@@ -15,7 +15,9 @@ looks like a pass.
    Fill each section from what the assignment gives (the user's answers) and
    from what the repository already shows (`project.godot`, existing scenes
    and assets). Leave `TBD` where neither says. Never invent a pillar, a
-   character or a style.
+   character or a style. When the ficha describes a milestone, its slice,
+   tasks and cut list go in `design/plan.md`, and what it says was discarded
+   goes in the bible file it belongs to.
 3. Write `design/palette.hex` from the palette the assignment gives, one
    `rrggbb` per line. With none, leave the file with its comment only.
 4. Copy `MOD/template/assets/` to `assets/` where a file does not exist yet:

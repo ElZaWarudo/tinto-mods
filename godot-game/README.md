@@ -6,7 +6,7 @@ is made on your machine, with no paid service: each kind of work ends as
 files in the game's repository, checked by a command, with evidence you
 judge in Tinto.
 
-**Status: draft, 0.2.0.** The kit's scripts run on Godot 4.8 on Windows. No
+**Status: draft, 0.3.0.** The kit's scripts run on Godot 4.8 on Windows. No
 Delivery task has used the workbench yet. The first task in a repository
 (**Preparar el repositorio**) runs each script again and reports what fails.
 
@@ -69,6 +69,24 @@ Start with **Preparar el repositorio**. It asks you for the game's pillars,
 its art style and the tone of its story, and writes them into the bible that
 every later task reads. Then **Planificar un hito** turns "a game about X"
 into one playable slice and its tasks.
+
+## Brainstorm by playing
+
+In a repository with this workbench, Tinto's **Brainstorm** works as a game
+table. You tell the agent an idea and it:
+
+1. proposes three different games it could be;
+2. builds small prototypes of the one you pick, all in one window: you press
+   1, 2 or 3 to feel each version, and R to reload the numbers you change;
+3. shows the same scene in two or three looks, and themes to listen to;
+4. cuts it down to one slice you can play.
+
+**Generar propuestas** then writes the tasks with what you chose: the numbers,
+the look and what you rejected. The first one prepares the repository, so
+nobody asks you again. The prototypes are thrown away: Delivery builds the
+real thing with tests.
+
+The agent asks your permission to run Godot when its sandbox cannot.
 
 ## The game bible
 

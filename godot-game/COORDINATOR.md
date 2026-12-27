@@ -174,7 +174,29 @@ A ficha is one task. `list_work_items` with `source: "backlog"`,
 admit it. Never `create_task` for a ficha.
 
 Tinto starts no stage on a ficha's task of this workbench: it waits for you.
-Choose the lane from what the ficha delivers, with the table at the top.
+Its section `## Tipo de trabajo` names the lane. Without one, choose it from
+what the ficha delivers, with the table at the top.
+
+A ficha from this workbench's brainstorm carries what the user already
+settled, by playing it: **never ask it again**, and never improve on it.
+
+- `## Valores elegidos`: the numbers of the prototype the user chose. They
+  go in the contract as they are, as the starting tuning values.
+- `## Descartado`: directions the user rejected. They go in the first
+  stage's assignment and in the task's decision file.
+- `## Partitura`: the song the user chose. `audio` builds that one, with no
+  change the ficha does not ask for.
+- An image in the ficha is the look the user approved, not a file to ship.
+- A **Preparar el repositorio** ficha holds the answers for the bible and
+  the milestone plan: give it whole to `implementation` with section 4 and
+  `MOD/stages/prepare.md`, and ask only for a section it leaves out.
+  `MOD/stages/plan.md` is not needed for that milestone.
+- The prototypes behind it are in `.tinto/brainstorms/` in the main
+  checkout. They are throwaway: no job copies code from them.
+
+`## Dependencias` names the fichas it waits for. Tinto does not block a task
+of this workbench on them: do it yourself with `set_task_blocked` right
+after you admit the selected fichas.
 
 - An asset or story ficha: set its flow with `set_task_state` `flow` before
   you dispatch anything.
@@ -197,7 +219,8 @@ for the sample contact sheet. The task has no gameplay to test first: its
 acceptance is that every kit script runs on this machine, and `review`
 verifies it by running them.
 
-Fill the bible with the user, not for them. Ask what only they know in one
+Work that starts from a brainstorm brings the answers in its ficha (section
+3.2). Otherwise, fill the bible with the user, not for them. Ask what only they know in one
 `request_decisions`, at most three blocking questions: the pillars and core
 loop, the art style with the sprite size and palette, and the tone of the
 story. Leave every section you cannot fill marked `TBD`; a lane whose bible

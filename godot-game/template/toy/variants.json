@@ -1,0 +1,8 @@
+{
+  "question": "¿Cómo tiene que sentirse el salto?",
+  "controls": "Flechas: mover · Espacio: saltar",
+  "variants": [
+    { "name": "Flotante", "values": { "run": 90, "jump": 210, "rise": 380, "fall": 380 } },
+    { "name": "Seco", "values": { "run": 130, "jump": 300, "rise": 900, "fall": 1500 } }
+  ]
+}

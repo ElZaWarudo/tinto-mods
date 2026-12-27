@@ -8,8 +8,7 @@ yet.
 
 The look in a few sentences, in words an artist can follow: era, shading,
 where the light comes from, outline, level of detail, references by
-description (never by artist name). Sprites here are written as text grids:
-small frames and few colours work best.
+description (never by artist name).
 
 TBD
 
@@ -21,6 +20,7 @@ drawn at another density.
 
 | | |
 |---|---|
+| Made with | TBD (Aseprite when characters are animated; text grids when there are only objects or small effects) |
 | Base resolution and display scale | TBD (for example 480 x 270, shown x2 or x4) |
 | Tile size | TBD (for example 16 x 16) |
 | Character frame size | TBD (for example 32 x 32, body about 16 x 24) |

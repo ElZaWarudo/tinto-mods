@@ -16,7 +16,7 @@ absolute path of the folder that holds this file; every job can read it.
 | Planificar un hito | none (built-in `implementation` → `review`) | `design/plan.md`: one playable slice, its tasks and what is cut |
 | Mecánica | none (built-in `tests` → `implementation` → `review` → `qa`) | gameplay code with tests and captures of it running |
 | Historia | `story` · `story-write` → `story-review` | story files in the repository's narrative format |
-| Sprites | `sprite` · `sprite` → `asset-review` | sprite sheets, each built from a text source, with their spec |
+| Sprites | `sprite` · `sprite` → `asset-review` | sprite sheets, each built from its source, with their spec |
 | Modelo 3D | `model` · `model` → `asset-review` | a `.glb` with the script that builds it and its spec |
 | Audio | `audio` · `audio` → `asset-review` | music or sound effects, each built from a song source, with their spec |
 
@@ -33,7 +33,7 @@ tasks: the bible is how the tenth asset matches the first.
 |---|---|
 | `design/game.md` | pillars, core loop, the list of mechanics, target resolution and input actions |
 | `design/narrative.md` | world rules, characters and their voice, plot state, the story format and its variables |
-| `design/art.md` | style, sprite sizes and scale, camera and lighting for 3D, triangle budgets |
+| `design/art.md` | style, the tool sprites are made with, sprite sizes and scale, camera and lighting for 3D, triangle budgets |
 | `design/audio.md` | mood, instrumentation, lengths, where each kind of sound is used |
 
 `design/palette.hex` lists the palette, one `rrggbb` per line.
@@ -63,7 +63,8 @@ never include it in another task's `write_paths`.
 |---|---|---|
 | `check_assets.gd` | Tinto, as a check; jobs, with `--spec <id>` | validates specs and their files; exits non-zero with one line per problem |
 | `run_tests.gd` | Tinto, as a check; jobs, with `--file <one test>` | runs `tests/**/*_test.gd`; a script error fails the test |
-| `make_sprite.gd` | `sprite` | builds a spec's PNGs from their text sources |
+| `make_sprite.gd` | `sprite` | builds a spec's PNGs from their Aseprite files or text grids |
+| `check_aseprite.gd` | preparation; you | proves Aseprite draws, saves and exports on this machine, and prints its command |
 | `make_audio.gd` | `audio` | builds a spec's WAVs from their song sources |
 | `capture.gd` | `qa` | runs a scene with scripted input and saves screenshots at the frames named |
 | `contact_sheet.gd` | `asset-review` | lays a spec's sprites out enlarged on a dark and a light background |
@@ -130,6 +131,7 @@ Tinto installs what is missing, with the user's approval. A program is a
 |---|---|---|
 | Godot 4.5 or later | every lane | `godot --version` (this workbench's settings already propose it) |
 | Blender | **Modelo 3D** only | `blender --version` |
+| Aseprite | **Sprites**, when `design/art.md` says so | `aseprite --version` |
 
 | System | Godot | Blender |
 |---|---|---|
@@ -151,6 +153,24 @@ Tinto installs what is missing, with the user's approval. A program is a
    Godot's commands need developer mode or an administrator). Tell the user
    which folder to add to their `PATH` and to restart Tinto afterwards;
    running jobs carry on.
+
+**Aseprite is not in that table of commands**: on Windows it is compiled on
+the user's machine, which takes longer than Tinto lets an install run. The
+brainstorm normally leaves it ready. When the probe fails, ask the user (10
+to 40 minutes; official source; no window; the licence forbids sharing the
+program, so it never goes in a repository) and, on their yes, run it yourself
+in the background, outside the sandbox:
+`powershell -NoProfile -ExecutionPolicy Bypass -File "MOD/tools/build-aseprite.ps1"`.
+Exit 2 means the C++ tools are missing, and it prints the command that
+installs them: ask before that too. Elsewhere, ask the user to install it so
+that `aseprite` runs from a terminal. Tinto sees the new program once the
+probe passes; when it does not, restart Tinto.
+
+**The tool is the game's, not the task's.** A game with animated pixel-art
+characters is drawn in Aseprite. While it is missing, block its sprite tasks
+and say so; the other lanes go on. Only the user can change the tool, and
+then in `design/art.md`.
+
 An install command stays in the settings and does no harm there: Tinto runs
 it only while its probe fails.
 
@@ -303,7 +323,7 @@ replaces something or joins the cut list.
 |---|---|---|
 | Mecánica | the folders of the scenes, scripts and tests the contract names (a folder, so each script's `.gd.uid` is covered); `design/decisions/game/<KEY>.md` | `game.md`, `plan.md`, `decisions/game/` |
 | Historia | the story files named; `design/decisions/story/<KEY>.md` | `narrative.md`, `game.md`, `decisions/story/` |
-| Sprites | `assets/specs/<id>.json`, `assets/src/<name>.sprite.txt`, `assets/sprites/<name>.png` and `assets/sprites/<name>.png.import` for each file; `design/decisions/art/<KEY>.md` | `art.md`, `palette.hex`, `decisions/art/` |
+| Sprites | `assets/specs/<id>.json`, `assets/src/<name>.aseprite` (or `.sprite.txt` for a text grid), `assets/sprites/<name>.png` and `assets/sprites/<name>.png.import` for each file; `design/decisions/art/<KEY>.md` | `art.md`, `palette.hex`, `decisions/art/` |
 | Modelo 3D | `assets/specs/<id>.json`, `assets/src/<id>.py`, `assets/models/<id>.glb`, `assets/models/<id>.glb.import`; `design/decisions/art/<KEY>.md` | `art.md`, `palette.hex`, `decisions/art/` |
 | Audio | `assets/specs/<id>.json`, `assets/src/<name>.song.json`, `assets/audio/<name>.wav` and `assets/audio/<name>.wav.import` for each file; `design/decisions/audio/<KEY>.md` | `audio.md`, `decisions/audio/` |
 
@@ -372,6 +392,10 @@ user judges. A problem the user reports on the record goes back to the
 generating stage with their words, and that stage records the rejected
 direction in the task's decision file, so no later task tries it again.
 
+Never dispatch a sprite while `design/art.md` has `TBD` under **Made with**:
+settle it with the user first (section 3.1). In a repository from before that
+row existed, its sprites say it: `source.tool` in their specs.
+
 Never dispatch a sprite while `design/palette.hex` has no colours: propose
 six to sixteen that fit the art bible, and once the user agrees add them with
 a preparation task. A sprite job that returns `blocked` for a missing colour
@@ -386,7 +410,7 @@ animation in a direction the user rejects.
 Audio cannot be played from the record: tell the user, in one line, the paths
 of the `.wav` files to open in the task's worktree before they approve.
 
-Sprites and audio are written by the job as text and built by the kit, so
+Sprites and audio are made by the job and built by the kit, so
 what they cost is time, not money. Say so when the user asks for something
 this cannot do well (a large painted illustration, an orchestral score, a
 voice): offer the nearest thing it can do, or record it as a gap.

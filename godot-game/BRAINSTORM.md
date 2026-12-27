@@ -66,13 +66,54 @@ press R. Read the file again before you use its values: theirs win.
 Two rounds without a winner mean the direction is wrong, not the numbers: say
 so and go back to step 1.
 
-### 3. The look
+### 3. The tools
+
+Before anything is drawn, settle how this game's art is made. It is decided
+once, for the whole game:
+
+| The game has | Its art is made with |
+|---|---|
+| pixel art with animated characters | **Aseprite, required** |
+| pixel art with only objects or small effects | text grids, which need nothing |
+| 3D models | **Blender, required** |
+
+Say which one applies and why, in one line. Then get the machine ready now,
+not in the middle of a drawing:
+
+1. **See what is missing.** For Aseprite, in the prototype's folder:
+   `GODOT --headless --path . --script res://addons/gamekit/check_aseprite.gd`.
+   It draws, saves, exports and reads back a tiny animation. For Blender,
+   `blender --version`.
+2. **Ask once before you install**, naming the program, what it is for, how
+   long it takes and what else it installs. On their yes, run it outside the
+   sandbox:
+   - **Aseprite, on Windows**, is compiled on their machine, because its
+     licence allows a personal build and forbids sharing the program:
+     `powershell -NoProfile -ExecutionPolicy Bypass -File "MOD/tools/build-aseprite.ps1"`.
+     It downloads the official source, takes 10 to 40 minutes and has no
+     window: you draw with it, the user does not. Run it in the background
+     and go on meanwhile with what needs no drawing. When it exits 2, the C++
+     tools are missing: it prints the command that installs them (several
+     gigabytes, and an administrator), which needs its own yes.
+   - **Aseprite, elsewhere**: ask the user to install it so that `aseprite`
+     runs from a terminal.
+   - **Blender**: `winget install --id BlenderFoundation.Blender -e --accept-source-agreements --accept-package-agreements`
+     or `brew install --cask blender`.
+3. **Prove it**: run the check of point 1 again. Nothing is ready until it
+   passes.
+
+Write the tool and the result in `notes.md`. When a required tool is missing
+or the user does not want it, stop before the look and say so. **Never fall
+back to text grids on your own**: that is a different game's look, and only
+the user can choose it.
+
+### 4. The look
 
 One prototype that shows one still scene of the game at its real size, in two
 or three looks. Each has its own palette (six to sixteen colours), outline
-and shading, and the sprites the scene needs. Sprites are text grids, as
-`MOD/stages/assets.md` and the kit's `sprite_source.gd` describe: small
-frames, few colours. Draw everything at one pixel size: a sprite enlarged
+and shading, and the sprites the scene needs, made with the tool of step 3 as
+`MOD/stages/assets.md` describes. A character that will move also shows its
+walk, so the user judges it moving. Draw everything at one pixel size: a sprite enlarged
 twice beside a wall that is not looks wrong. Keep the scene the same, so only
 the look changes.
 
@@ -84,7 +125,7 @@ Show each capture in your message, so the user sees it in Tinto:
 forward slashes. Use new file names in each round: an earlier message shows
 the file as it is now.
 
-### 4. The sound (when the user wants music)
+### 5. The sound (when the user wants music)
 
 One prototype with the chosen look on screen and two or three looping themes
 of ten to fifteen seconds, one per variant, so 1, 2 and 3 switch the music.
@@ -93,7 +134,7 @@ They differ in mood and rhythm, not only in tempo. Each has its spec
 `make_audio.gd` builds it as its header explains. You cannot hear them: say
 so, and let the user judge.
 
-### 5. The slice
+### 6. The slice
 
 Close with the smallest thing the user would show a friend: what the player
 does from start to end in three to five sentences, playable in a few minutes.
@@ -127,9 +168,9 @@ names for them, one per question: `<that folder>/<slug>/`.
    It must exit 0 with no `SCRIPT ERROR`, and the captures must show what you
    say they show, with every accent right. To measure, print from `toy.gd` while you test, then
    remove it.
-4. Give the user the command with the full path:
-   `godot --path "<full path of the prototype>"`. Keys 1 to 3 switch, R starts
-   again, Esc closes.
+4. Give the user `godot --path "<full path of the prototype>"`, with the full
+   path and alone on one line in a `shell` code block: Tinto shows a button
+   there that runs it. Keys 1 to 3 switch, R starts again, Esc closes.
 
 When Godot is blocked by your sandbox, ask to run it outside the sandbox.
 
@@ -180,7 +221,7 @@ code block under `## Partitura`, never as an attached file.
 answer, so nobody asks the user again: the game's name, whether it is 2D or
 3D, the pillars, the core loop, the base resolution and input actions, the
 style with its sprite sizes, the palette as
-`rrggbb` values, the tone of the story, the mood of the audio, then the
+`rrggbb` values, the tool the art is made with (step 3), the tone of the story, the mood of the audio, then the
 milestone (the slice, its tasks in order, the cut). Mark `TBD` what was never
 discussed: do not fill it in. With no `project.godot` in the repository, this
 ficha also creates the Godot project, and one of its criteria is that the game
@@ -188,7 +229,7 @@ opens. In a repository that already has its bible, a
 `Preparar el repositorio` ficha that only updates `design/plan.md` replaces it.
 
 Then the slice's own: its mechanics, sprites, sounds and scenes. Size sprites
-as text grids and sounds as simple waves. The last one is a `Mecánica` that
+for the tool of step 3 and sounds as simple waves. The last one is a `Mecánica` that
 puts it all in the scene the player starts, and depends on the rest.
 
 Copy the capture of the look the user chose beside the fichas that need it

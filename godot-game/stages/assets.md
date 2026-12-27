@@ -9,8 +9,8 @@ style, and what they reject is what not to try again.
 Always:
 
 - **Spec first.** Write `assets/specs/<id>.json` before you produce a file.
-- **You write the source, the kit builds the file.** A sprite is a text grid,
-  a sound is a list of notes, a model is a Blender script. Never draw, edit
+- **You make the source, the kit builds the file.** A sprite is an Aseprite
+  file or a text grid, as `design/art.md` says for the whole game; a sound is a list of notes, a model is a Blender script. Never draw, edit
   or convert the built file by other means: the check compares a sprite with
   its source.
 - **Look or measure before you hand over.** Build, run your check, then read
@@ -22,7 +22,7 @@ Always:
   their words.
 - Commit the `.import` file Godot writes beside each asset. Never write
   under `addons/gamekit/`, and never touch another asset's files.
-- When a kit script or Blender cannot run, return `blocked`. Never make the
+- When a kit script, Aseprite or Blender cannot run, return `blocked`. Never make the
   file some other way, and never report a check you did not run.
 
 Your commands (Tinto runs the repository's checks itself; do not run those).
@@ -50,7 +50,7 @@ other `ERROR` lines too, except the ones about resources leaked at exit,
   "brief": "The hero running to the right, six frames, side view.",
   "used_in": "res://actors/hero.tscn",
   "files": ["assets/sprites/hero-run.png"],
-  "source": { "tool": "gamekit" },
+  "source": { "tool": "aseprite" },
   "frame": [16, 16],
   "frames": 6,
   "palette": true,
@@ -65,7 +65,7 @@ other `ERROR` lines too, except the ones about resources leaked at exit,
 | `brief` | all | what the asset is, in one or two sentences | present |
 | `used_in` | all | the scene or script that uses it, or `""` while nothing does | no |
 | `files` | all | the asset's files, relative to the repository, under `assets/` | each exists, with the kind's extension |
-| `source.tool` | all | `gamekit` for a sprite or sound built from its source, `blender` for a model, `hand` for a file a person made | present; with `gamekit`, a sprite equals what its source describes |
+| `source.tool` | all | `aseprite` for a sprite drawn in it, `gamekit` for a text grid or a sound, `blender` for a model, `hand` for a file a person made | present; with `aseprite` or `gamekit`, a sprite equals what its source describes |
 | `frame` | sprite | one frame's width and height in pixels | each image's size is a multiple of it |
 | `frames` | sprite | how many frames each image holds at least | yes |
 | `palette` | sprite | every opaque pixel is a colour of `design/palette.hex` | when `true` |
@@ -75,7 +75,8 @@ other `ERROR` lines too, except the ones about resources leaked at exit,
 | `loop` | audio | the file loops | a `.wav` carries its loop points |
 
 Each file has its source under `assets/src/`, by its name:
-`assets/sprites/hero-run.png` ← `assets/src/hero-run.sprite.txt`,
+`assets/sprites/hero-run.png` ← `assets/src/hero-run.aseprite` (or
+`hero-run.sprite.txt` for a text grid),
 `assets/audio/jump.wav` ← `assets/src/jump.song.json`,
 `assets/models/crate.glb` ← `assets/src/crate.py`.
 
@@ -85,7 +86,39 @@ Each file has its source under `assets/src/`, by its name:
    count, view and direction. One file per animation and direction
    (`hero-walk-south.png`). Take every size from the density table of
    `design/art.md`; never a size of your own.
-2. Write each source. The format, in full, is in
+2. Make each source with the tool `design/art.md` names. When it names
+   Aseprite and Aseprite does not run, return `blocked` with
+   `blocked_by: "environment"`: never draw a text grid instead.
+
+   **Aseprite** (`"tool": "aseprite"`). `check_aseprite.gd` prints the command
+   that runs it. You draw with Lua scripts, kept outside the repository, and
+   what you commit is `assets/src/<name>.aseprite`:
+
+   ```lua
+   local sprite = Sprite(32, 32)
+   local body = sprite.layers[1]; body.name = "body"
+   local image = Image(32, 32)
+   image:drawPixel(12, 8, Color(26, 28, 44))      -- x, y from 0
+   sprite:newCel(body, 1, image)                  -- frames from 1
+   sprite:newEmptyFrame()
+   sprite.frames[1].duration = 0.12               -- seconds
+   sprite:newTag(1, 2).name = "walk"              -- tags last
+   sprite:saveAs(app.params.out)
+   ```
+
+   `<command> -b --script-param out=<absolute path> --script <file.lua>`
+
+   - One layer for each part that moves on its own (body, legs, arms, hair,
+     what it carries), so a frame changes one part and not the figure.
+   - Set each frame's duration and one tag per animation. Create the tags
+     after every frame: adding a frame can stretch one.
+   - To correct a sprite, open it (`app.open(path)`) and change it. Do not
+     draw it again from nothing: the user may have edited it.
+   - Look at it after each step that matters, at its own size and enlarged:
+     `<command> -b <file> --scale 8 --save-as <preview.gif>`. The preview
+     stays outside the repository.
+
+   **Text grid** (`"tool": "gamekit"`). The format, in full, is in
    `addons/gamekit/sprite_source.gd`; `assets/src/kit-sprite.sprite.txt` is a
    working example.
 
@@ -101,8 +134,12 @@ Each file has its source under `assets/src/`, by its name:
    (sixteen rows of sixteen characters)
    ```
 
-   - Declare only colours of `design/palette.hex`. Give each colour a letter
-     you can read: `k` outline, `s` skin, `.` transparent. You never edit
+   Give each colour a letter you can read: `k` outline, `s` skin, `.`
+   transparent. Count every row: one character short is the commonest mistake.
+
+   With either tool:
+
+   - Use only colours of `design/palette.hex`. You never edit
      the palette: when it is empty or lacks a colour the brief needs, return
      `blocked` with the colours you propose.
    - Work the way a pixel artist does: the silhouette first, in one colour,
@@ -119,14 +156,14 @@ Each file has its source under `assets/src/`, by its name:
      south view turned round. Mirror east into west only when nothing on the
      character is one-sided (a scarf, a sword hand).
    - Draw only the animations and directions the assignment asks for.
-   - Count every row. A row one character short is the commonest mistake.
 3. Build and check:
 
    ```
    GODOT --headless --path . --script res://addons/gamekit/make_sprite.gd -- --spec <id>
    ```
 
-   then your two commands above. The builder names each bad row.
+   then your two commands above. For a text grid, the builder names each bad
+   row.
 4. In `handoff` and in your decision file: for each animation, its frames
    and the time each one stays on screen, the foot anchor, and what moves
    between frames.
@@ -138,8 +175,8 @@ say in `handoff` what idea each one follows. The contact sheet shows them
 together. The round after the user chooses keeps that one, renamed, and
 deletes the other two with their sources.
 
-Say so in `findings` when the brief asks for more than a text grid does
-well at this size (a detailed face at 16 pixels, a painted background):
+Say so in `findings` when the brief asks for more than fits
+at this size (a detailed face at 16 pixels, a painted background):
 propose a larger frame, or less detail. Never deliver something you would
 call unreadable.
 

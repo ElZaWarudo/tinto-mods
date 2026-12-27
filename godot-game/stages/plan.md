@@ -15,8 +15,9 @@ willing to cut.
 2. **Tasks**, in order, one row each: key, lane, what it delivers in one
    line, what it waits for. Keep each task to one thing (one mechanic, one
    character's sprites, one track).
-   - Size assets for how they are made here: sprites are text grids (small
-     frames, few colours), sounds are simple waves. Plan a 16 or 32 pixel
+   - Size assets for how they are made here: sprites with the tool
+     `design/art.md` names (a text grid is for objects and small effects, never
+     an animated character), sounds are simple waves. Plan a 16 or 32 pixel
      character, not a painted portrait.
    - A mechanic that needs an asset either waits for it or names the
      placeholder it is built against.

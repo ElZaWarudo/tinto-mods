@@ -39,11 +39,15 @@ Then, in every repository:
    `rrggbb` per line. With none, leave the file with its comment only.
 4. Copy `MOD/template/assets/` to `assets/` where a file does not exist yet:
    the specs' `README.md` and the kit's two samples with their sources.
-5. Add `.godot/` to `.gitignore` when it is missing.
-6. When the assignment says binary assets use Git LFS, add to
-   `.gitattributes`, when missing: `*.png`, `*.glb`, `*.ogg`, `*.wav` and
-   `*.blend`, each with `filter=lfs diff=lfs merge=lfs -text`.
-7. Run each command, in this order. Together they run every kit script that
+5. When `design/art.md` names Aseprite, run
+   `GODOT --headless --path . --script res://addons/gamekit/check_aseprite.gd`.
+   When it fails, return `blocked` with `blocked_by: "environment"` and its
+   output: never change the tool in `design/art.md`.
+6. Add `.godot/` to `.gitignore` when it is missing.
+7. When the assignment says binary assets use Git LFS, add to
+   `.gitattributes`, when missing: `*.png`, `*.aseprite`, `*.glb`, `*.ogg`,
+   `*.wav` and `*.blend`, each with `filter=lfs diff=lfs merge=lfs -text`.
+8. Run each command, in this order. Together they run every kit script that
    needs no display.
    - `GODOT --version` (the kit needs 4.5 or later)
    - `GODOT --headless --path . --quit-after 5`, only when you created the
@@ -54,9 +58,9 @@ Then, in every repository:
    - `GODOT --headless --path . --script res://addons/gamekit/check_assets.gd`
    - `GODOT --headless --path . --script res://addons/gamekit/contact_sheet.gd -- --spec res://assets/specs/kit-sprite.json --out <the folder the assignment names> --name kit-sprite`
    - `GODOT --headless --path . --fixed-fps 60 --script res://addons/gamekit/run_tests.gd` (it passes with no tests yet)
-8. Commit what Godot wrote: each `.import` beside an asset and each `.uid`
+9. Commit what Godot wrote: each `.import` beside an asset and each `.uid`
    beside a script.
-9. In `handoff`: the Godot version, each command with its exit code and any
+10. In `handoff`: the Godot version, each command with its exit code and any
    `SCRIPT ERROR` line it printed, and the bible sections left
    `TBD`.
 
@@ -74,13 +78,13 @@ count in `handoff`. Never add a file this workbench made to that list.
 **Updating the kit.** When the assignment says the repository's kit is older
 than the workbench's, copy the scripts and `VERSION` again, keep what
 `CHANGES.md` records only where the new script still needs it, and run
-step 7. Touch no bible file and no asset.
+step 8. Touch no bible file and no asset.
 
 Return `blocked` with `blocked_by: "environment"` when `GODOT` cannot start.
 
 ## `review`
 
-Run the commands of step 7 yourself. A command that exits non-zero or prints
+Run the commands of step 8 yourself, and step 5's when it applies. A command that exits non-zero or prints
 a `SCRIPT ERROR` line is a finding, with its output. Then check:
 
 - `addons/gamekit/` holds the scripts of `MOD/template/addons/gamekit/`.

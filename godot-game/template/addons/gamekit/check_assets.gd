@@ -9,6 +9,7 @@ extends SceneTree
 ## file under assets/ belongs to one. With --spec it checks that one only.
 ## Needs Godot 4.5 or later, as the rest of the kit.
 
+const Aseprite := preload("res://addons/gamekit/aseprite.gd")
 const SpriteSource := preload("res://addons/gamekit/sprite_source.gd")
 
 const SPECS := "res://assets/specs"
@@ -142,10 +143,10 @@ func _check_spec(file: String, palette: Dictionary, claimed: Dictionary) -> bool
 			problems.append("%s: «%s» does not exist" % [where, path])
 		else:
 			claimed[path] = true
-			var built: bool = str(source.get("tool", "")) == "gamekit"
+			var tool := str(source.get("tool", ""))
 			match kind:
 				"sprite":
-					_checked(path, _check_sprite(path, spec, palette, built))
+					_checked(path, _check_sprite(path, spec, palette, tool))
 				"model":
 					_checked(path, _check_model(path, spec))
 				"audio":
@@ -153,14 +154,14 @@ func _check_spec(file: String, palette: Dictionary, claimed: Dictionary) -> bool
 	return true
 
 
-func _check_sprite(path: String, spec: Dictionary, palette: Dictionary, built: bool) -> bool:
+func _check_sprite(path: String, spec: Dictionary, palette: Dictionary, tool: String) -> bool:
 	var image := Image.load_from_file(ProjectSettings.globalize_path("res://" + path))
 	if image == null or image.is_empty():
 		problems.append("%s: it is not a readable PNG" % path)
 		return true
 	image.convert(Image.FORMAT_RGBA8)
-	if built:
-		_check_built(path, image)
+	if tool in ["aseprite", "gamekit"]:
+		_check_built(path, image, tool == "aseprite")
 	var frame = spec.get("frame")
 	if (
 		typeof(frame) != TYPE_ARRAY
@@ -214,13 +215,17 @@ func _check_sprite(path: String, spec: Dictionary, palette: Dictionary, built: b
 	return true
 
 
-## A sprite the kit built is exactly what its text source describes.
-func _check_built(path: String, image: Image) -> void:
-	var source: String = SpriteSource.source_of(path)
+## A sprite the kit built is exactly what its source describes.
+func _check_built(path: String, image: Image, drawn: bool) -> void:
+	var source: String = Aseprite.source_of(path) if drawn else SpriteSource.source_of(path)
 	if not FileAccess.file_exists(source):
 		problems.append("%s: its source %s does not exist" % [path, source.trim_prefix("res://")])
 		return
-	var made: Dictionary = SpriteSource.render(FileAccess.get_file_as_string(source))
+	var made: Dictionary = (
+		Aseprite.render(source)
+		if drawn
+		else SpriteSource.render(FileAccess.get_file_as_string(source))
+	)
 	for problem in made["problems"]:
 		problems.append("%s: %s" % [source.trim_prefix("res://"), problem])
 	if not made.has("image"):

@@ -22,7 +22,7 @@ A sprite (`kit-sprite.json` is a working one):
   "brief": "The hero running to the right, six frames, side view.",
   "used_in": "res://actors/hero.tscn",
   "files": ["assets/sprites/hero-run.png"],
-  "source": { "tool": "gamekit" },
+  "source": { "tool": "aseprite" },
   "frame": [16, 16],
   "frames": 6,
   "palette": true,
@@ -38,9 +38,10 @@ replaces them with `"seconds": [20, 40]` and `"loop": true`
 
 | `tool` | The file is | Its source |
 |---|---|---|
+| `aseprite` | exported by `addons/gamekit/make_sprite.gd` | `assets/src/<file name>.aseprite` |
 | `gamekit` | built by `addons/gamekit/make_sprite.gd` or `make_audio.gd` | `assets/src/<file name>.sprite.txt` or `.song.json` |
 | `blender` | exported by a Blender script | `assets/src/<id>.py` |
 | `hand` | made by a person, in any program | none |
 
-A sprite with `gamekit` must be exactly what its source describes: change
+A sprite with `aseprite` or `gamekit` must be exactly what its source describes: change
 the source and build again, never the PNG.
